@@ -1,0 +1,38 @@
+Tournament
+The submitted agent will participate in a tournament where the agent will compete several times against other agents from the module. Within each competition, each agent will get a fleet of vessels assigned and run through one year of shipping operation. If the fleets are heterogeneous, each competition will be repeated such that every agent operated with each fleet at least once. Your agent should be generic enough to play with different fleet sizes of different ship types and cargoes in various locations. In this year’s tournament cargo auctions will be run every month, i.e. 12 in total, and for any month’s auction, information on the following month’s auction will be available. Fleet sizes will vary from smaller to larger.
+
+Each agent will participate in the same number of maritime shipping scenarios against agents designed by other teams in the same cohort. The agent’s mark is proportional to its average performance. This performance is based on the income the agent made. This income is the difference of the revenue from won contracts and the cost of running the fleet and any penalties for not fulfilling won contracts. For each competition, the mark will be scaled such that the best agent, i.e. the agents with the highest income, will receive the maximum score and the average score across the
+cohort will receive 65% marks. The score will be scaled separately for each competition. The final mark will be the average over all competitions of the tournament.
+
+A similar tournament was run as a competition at AAMAS'25 (a conference for research into multi-agent systems). You might find the information on the competition website useful. If you are looking for inspiration into designing your own agent, you might also find this report from the winners of the competition helpful. Although you can use existing ideas (provided they are referenced properly in the report), you cannot use code from existing implementations. The agent you submit should be entirely your own work (although you can use code from the labs).
+
+We will run a preliminary tournament at the end of November. This will have no bearing on your marks, but will be important as a chance to get feedback on how your agent will perform in the final submission. You must submit your preliminary agent by 16:00 on 27/11/26 at this link. You should run your own tests and benchmarks outside of this, too.
+
+Your submitted agent should be in a file named groupn.py in a class named Companyn, where n is your group number. For example, if you were in group 22, you would submit your agent in a python file named group22.py, and it would contain a class Company22 with the implementation of your agent. A template here is provided for you. You should inherit the class TradingCompany to ensure you have an implementation of all the required functions. See the lab sheets or setup guide above for more information on how to add functionality to your agent. Here is an example implementation to get you started. The code here allows you to a set up your own tournament with your agent for testing purposes - feel free to change the parameters in this file. See Lab 4 for more details on this.
+
+You must submit your final agent for the actual tournament by 16:00 on 11/12/26.
+
+You should expect the final tournament to have some small (<=20 trades per month), medium (<= 50 trades per month), and large (<= 140) runs. In each run, agents will be ranked on income relative to each other. Several different runs of each type will occur, and the final results will be based on the average rank across all runs.
+
+If you wish to use additional Python packages please contact Keniel Peart (k.peart@soton.ac.uk), as we will need to ensure these can be set up on the machine running the tournament.
+
+Report
+Each group needs to submit a report of up to 2500 words (excluding abstract, tables, figures, references, contribution statement and appendix) and no more than 6 double column pages in total including references and appendices. Any report exceeding the word limit will be penalised and those exceeding the page limit may not be marked. The report should be written in the style of a research paper and describe at a minimum:
+
+The overall design of the agent including various aspects of the strategy (e.g. the scheduling strategy, how your agent deals with trade and competitor uncertainty, the bidding strategy, etc), using pseudocode where applicable.
+The reasons behind the specific design of the strategy that it employed, and how it compares to and/or varies from existing approaches. It should refer to relevant literature as appropriate. 
+An evaluation of the agents performance based on your chosen metrics, which compares your agent against some benchmarks (e.g. other agents).
+A critical evaluation of the agent and how this can be improved.
+A statement regarding the contribution of individual team members (in case of non-equal contributions only).
+You are encouraged to evaluate different variants of the agent strategy and use this to motivate the final design decisions, and/or how your submitted agent could be improved. You could also evaluate specific aspects of the strategy, e.g. the scheduling strategy. It is expected that the report will contain several graphs and/or tables showing the results of the analysis. It should also cite relevant literature especially for motivating the design choices but also comparing and contrasting the strategy to existing literature. The amount of detail and strategy complexity depends on the size of the group. Larger groups are expected to have dedicated more time to different aspects of the agent strategy compared to smaller groups.
+
+Note that there is no need to describe the competition itself in detail. A brief overview may be included or if specific details of the competition are needed to motivate the strategy.
+
+The report should contain the author names, student numbers, group number, word count, and be formatted as a double column academic paper. You can find templates for this at the following link: https://www.overleaf.com/gallery/tagged/twocolumn.
+Please see the coursework specification for an indicative marking scheme.
+
+You must submit your report by 16:00 on 11/12/26.
+
+The coursework requires you to program in Python. If you are not familiar with the programming language there are very good tutorials online. In particular, as a student of the University of Southampton you have free access to the excellent tutorials provided by LinkedIn Learning. Simply sign in with your university credentials. You may need to be connected to the University network using GlobalProtect.
+
+https://jbuerman.github.io/Maritime-Shipping-Competition-AAMAS2025/ - important link
