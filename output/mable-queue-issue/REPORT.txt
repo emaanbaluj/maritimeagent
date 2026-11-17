@@ -1,0 +1,115 @@
+Verified issue: MABLE can remove the wrong event when timestamps coincide
+Verified locally on 17 November 2026
+
+Summary
+The supplied mable-0.0.13.post3-py3-none-any.whl contains an event-queue removal
+defect. Two different events at the same time compare equal after being wrapped
+in EventItem. EventQueue.remove consequently removes the first equal-time entry
+in its backing list, even when it belongs to a different ship. This can disrupt
+scheduled transportation and produce unfulfilled-contract penalties.
+
+Affected artifact checked
+Wheel: mable-0.0.13.post3-py3-none-any.whl
+SHA256: 7799c560f9edc011b9363067740a9243ffcc4eaf97f5b1bc5de8486c7bacbf23
+Python used: 3.13.6, Windows.
+All 33 Python source files in the installed mable package matched the supplied
+wheel byte-for-byte. The installed dependency versions were left unchanged.
+Lab 1 page 4 names this version and links a fixed wheel for the dependency error.
+The hash above identifies the particular supplied artifact; the version string
+alone does not establish which build another installation is using.
+
+Minimal reproduction (no agent, map resources, or simulator modifications)
+Run in the environment where the course MABLE wheel is installed:
+
+    python reproduce_queue_issue.py
+
+Optional verification against your downloaded wheel:
+
+    python reproduce_queue_issue.py --wheel path/to/mable-0.0.13.post3-py3-none-any.whl
+
+The essential reproduction is:
+
+    from mable.event_management import Event, EventQueue
+    a, b = Event(10, "A"), Event(10, "B")
+    q = EventQueue()
+    q.put(a)
+    q.put(b)
+    q.remove(b)
+    print(q.get().info)
+
+Expected: A remains. Actual on the supplied wheel: B remains; A was removed.
+The script reports each expected and actual result. It does not patch MABLE.
+All diagnostic code is external to a competition agent.
+
+Checks performed
+- Distinct Event objects compare unequal, but their equal-time EventItem wrappers
+  compare equal.
+- Two same-time events: requesting removal of B removes A.
+- Reversing insertion order reproduces the corresponding wrong removal.
+- Requesting removal of an absent event with the same timestamp also removes an
+  existing event. The requested event need not even be present.
+- Negative control: events with different timestamps are removed correctly.
+- Actual IdleEvent objects belonging to different mock vessels reproduce the
+  same problem, using the real queue put/remove/get methods.
+- The standalone script was also run with MABLE imported directly from the wheel
+  archive, independently of the installed MABLE source files.
+
+Source explanation
+In mable/event_management.py, EventItem (around lines 613-619) is defined as:
+
+    @dataclass(order=True)
+    class EventItem:
+        time: float
+        event: Event = field(compare=False)
+
+The event field is excluded from generated equality as well as ordering.
+EventQueue.remove (around lines 661-679) then does:
+
+    event_to_remove = EventItem(one_event.time, one_event)
+    self.queue.remove(event_to_remove)
+
+Python list.remove uses equality, so it can select a different event at that time.
+This path is used by the vessel schedule setter and by queue purge operations.
+The simulator's debug message names the requested event, not necessarily the one
+actually removed, so that message alone is insufficient evidence.
+
+Full simulation verification
+Scenario: validation-5003-20-lineup0-rotation2; seed 5003, 12 auctions,
+20 trades per auction, six-vessel candidate fleet. The candidate is CompanyPrior.
+Independent before/after snapshots of queue entries confirmed:
+  Requested: IdleEvent, time 3624, vessel name HMS-S-0
+  Removed:   IdleEvent, time 3624, vessel name HMS-A-1
+Ship names are reported as logged; names can repeat across different companies.
+
+Mode                                Candidate penalty  Fulfilled / awarded
+Original removal, observation only       4736.009332             56 / 57
+Event-specific removal only                 0                   62 / 62
+Event-specific removal + heap rebuild       0                   62 / 62
+
+All three runs used the same agent source, generated scenario, resources and
+installed simulator files. Repairs were temporary in-memory overrides in separate
+diagnostic processes. Installed simulator files and the competition agent were
+not edited. Callback failures were checked in the saved results.
+The repair changes subsequent decisions and awards, so this is not an estimate
+of a fixed-contract income improvement. It supports a causal link between event
+removal and the penalty in this particular scenario.
+
+Suggested maintainer investigation
+Cancellation should identify the requested event rather than match solely on its
+timestamp. Removing arbitrary entries must also preserve the priority queue's
+heap invariant. Simply making events participate in heap ordering may introduce
+new comparison problems; this report does not claim a production-ready patch.
+
+Limits / question for organisers
+We have NOT verified the exact build installed on the tournament server, tested
+every MABLE version, or established that this explains all observed penalties.
+The diagnostic repaired runs must not be presented as official tournament results.
+Could you confirm whether the tournament uses this supplied wheel/build and
+whether event cancellation will be corrected centrally?
+
+Attachments
+reproduce_queue_issue.py       Standalone reproduction and wheel comparison.
+minimal-results.json           Results using the installed course package.
+direct-wheel-results.json      Results importing MABLE directly from the wheel.
+simulation-evidence.json       Scenario/source hashes, metrics and direct audit.
+MESSAGE.txt                   Short message suitable for forwarding.

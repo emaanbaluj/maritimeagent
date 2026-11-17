@@ -1,0 +1,21 @@
+{
+  "protocol_version": 1,
+  "split": "integration",
+  "cases": [
+    {
+      "id": "integration-large-fast-opponents",
+      "block": 1011,
+      "seed": 1011,
+      "months": 2,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "opponents": "low_markup",
+      "callback_timeout_seconds": 60,
+      "second_opponent": "arch_enemy"
+    }
+  ]
+}

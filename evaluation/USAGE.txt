@@ -1,0 +1,112 @@
+Evaluation workflow
+===================
+Run commands from the repository root in PowerShell.
+
+Tournament suite (added after reviewing the 2025 competition):
+  experiments/tournament/dev.json
+  experiments/tournament/validation.json
+  experiments/tournament/test.json
+Each contains 180 cases: 10 seeds x 3 auction sizes x 2 lineups x 3 fleet
+rotations. Every run lasts 12 months. Fleets of 1, 3 and 6 vessels rotate among
+the candidate and two opponents. All rotations share a seed block for bootstrap
+resampling. Seeds are distinct from the older quick suites and across splits.
+Generate another copy with:
+  .venv/Scripts/python evaluation/harness.py init --out NEW_DIRECTORY --tournament
+
+New original benchmark policies, defined in mable_adapter.py:
+  cost: input-order selection, handling/laden fuel costs converted to money,
+        then a 1.05 multiplier.
+  selective: shortest origin-to-destination routes first, multiplier 1.4.
+  switching: input order and multiplier 1.1 for months 1-6; reverse order and
+             multiplier 1.8 thereafter.
+All use append-only feasible scheduling and consider at most min(12, 2*fleet_size)
+trades per auction to bound runtime. They omit full marginal/ballast costing.
+These are controlled behavioural probes, NOT replicas of historical winners or
+claims of strong adversaries. Lineup mixtures differ by split; the underlying
+policy families are shared. Entirely unseen policy families remain future work.
+
+Results include each company's income and rank, candidate completion rate, and
+fleet assignments. Exact income ties share their average occupied rank. Rank 1
+is best. Comparisons report mean ranks and a paired seed-block bootstrap interval
+for candidate-minus-baseline rank (negative is better), separately from the
+income verdict. Inspect both: higher income does not guarantee better rank.
+Income differences are also broken down by auction size. No contracts won gives
+a null completion rate, not an artificial 100% success rate.
+
+The tournament smoke manifest exercises three fleet rotations with tiny cargo
+sets; it cannot establish strategy quality. The full tournament suites have not
+been run or tuned against. No winning-team source code has been copied.
+
+Install the recorded environment:
+  python -m venv .venv
+  .venv/Scripts/python -m pip install -r evaluation/requirements.lock.txt
+
+Test the harness:
+  .venv/Scripts/python -m unittest evaluation.test_harness
+
+Run an agent (use a NEW output directory each time):
+  .venv/Scripts/python evaluation/harness.py run --manifest experiments/smoke.json --agent evaluation/baseline.py --runner evaluation/mable_adapter.py --out results/my-version
+
+Compare two completed runs:
+  .venv/Scripts/python evaluation/harness.py compare results/baseline results/my-version
+
+The adapter defaults to Company1. Other class names can be specified through
+agent_class in each manifest case. Agent snapshots must be self-contained Python
+files, as required by the coursework submission format.
+
+smoke.json: two tiny scenarios for integration and repeatability only.
+integration.json: a full year with a small fleet and a two-month 140-trade
+scenario with a larger fleet; engineering checks, not strategy-selection data.
+The large integration case exposes a bundled TheScheduler opponent timeout on
+this machine and remains a stress diagnostic. large-smoke.json uses two cheaper
+MyArchEnemy opponents to check the large-auction path. Main suites explicitly
+select MyArchEnemy as the second opponent for sizes 50 and 140, retaining
+TheScheduler for size 20. Failed cases must never be dropped from comparisons.
+dev.json: 90 scenarios for development (10 seeds, 3 sizes, 3 opponent profiles).
+validation.json: 90 independent scenarios for occasional model selection.
+test.json: 90 independent scenarios for the final frozen comparison only.
+At least 10 seed blocks are required for an improvement/regression verdict;
+smoke runs always remain inconclusive for strategy selection.
+
+All full suites currently use identical mixed fleets (one of each vessel type).
+Broader fleet sizes, fleet rotations, alternative opponent algorithms and
+changing opponent policies remain extensions before tournament-strength claims.
+The opponents are MABLE MyArchEnemy plus the manifest's second_opponent.
+Profiles change their markups. No opponent modelling has been added yet.
+Large-suite opponents currently cover only one algorithm; expand this pool with
+scalable strategies before claiming robustness against the class tournament.
+
+Keep scheduling/cost estimation fixed when measuring a bidding/model change.
+Promote only after improvement survives validation, failure checks, runtime
+inspection and penalty checks. The reported 95% bootstrap interval resamples
+whole seed blocks. It does not correct for repeated model selection; reserve
+test data and report all attempted variants. Two smoke seeds cannot establish
+statistically reliable superiority. Confidence intervals are scenario-dependent.
+
+Every run stores agent source/hash, runner hash, manifest, per-case stdout/stderr,
+raw simulator metrics, realised scenario fingerprint, and installed package
+versions. Comparisons reject different manifests, runners, scenarios or package
+versions, and refuse to silently drop failures. Results are ignored by Git.
+Python hash randomisation, Python random, NumPy and MABLE are seeded. The resource
+archive, Python version, harness source and whole-run timeout are also compared.
+Result files are replaced atomically and existing run directories are never
+overwritten. The run command exits nonzero if any case fails. A whole-run timeout
+kills the simulator worker, including its callback threads. Agent subprocesses
+are unsupported. The adapter source is archived and checked for mid-run changes.
+Use the same recorded environment for every comparison. Candidate-created child
+processes are unsupported; submission rules prohibit them.
+
+Simulator provenance: course fixed wheel in .local-context, MABLE 0.0.13.post3.
+Wheel SHA256: 7799c560f9edc011b9363067740a9243ffcc4eaf97f5b1bc5de8486c7bacbf23
+Lab 1 section 1.2.3 documents the deprecated Marshmallow default argument and
+links this fixed wheel. It also changes breach penalties to fuel cost PLUS the
+contract payment. The PyPI wheel has the same version but different behaviour.
+The adapter fingerprints simulator source to prevent comparisons across builds.
+Previous smoke-baseline, smoke-repaired and smoke-replay runs used PyPI and must
+not serve as course-wheel performance baselines. Marshmallow remains pinned to
+3.26.1 for reproducibility; the fixed wheel uses load_default instead of default.
+
+baseline.py is a minimally repaired copy of group1.py: initialise costs outside
+the loop (also handles empty auctions), retain costs for all trades, use public
+fleet property and remove diagnostic prints. The original group1.py is intact.
+This baseline is not a competitive strategy or an optimality claim.
