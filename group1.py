@@ -1,7 +1,9 @@
 """Team agent: bidding/opponent modelling plus the existing scheduling/cost code.
 
 Ownership boundary: our auction callbacks consume propose_schedules() and
-predict_cost(); those two team methods below are preserved unchanged.
+predict_cost(). propose_schedules() delegates to the pre-auction planner;
+predict_cost() is the incremental (marginal) quote from the cost-estimation
+methods (schedule_operating_cost / estimate_trade).
 Default bidding_policy='cost' keeps experimental pricing out of the submission.
 'markup' and 'learned' enable pricing comparisons on the
 SAME scheduler. These integrated variants need fresh evaluation: the research
@@ -331,20 +333,190 @@ class Company1(TradingCompany):
                 if self.beliefs[name].update(likelihoods):
                     self.diagnostics['posterior_updates'] += 1
 
-    # TEAM-OWNED SCHEDULING AND COST ESTIMATION BELOW: preserved unchanged.
+    # ------------------------------------------------------------------
+    # Scheduling (pre-auction planner) and cost estimation (team-owned)
+    # ------------------------------------------------------------------
 
     def propose_schedules(self, trades):
         return self._pre_auction.propose_schedules(self, trades)
 
+    def _vessel_ready_location(self, vessel):
+        """Port the vessel is treated as starting from for remaining work."""
+        location = vessel.location
+        return getattr(location, 'destination', location)
 
-    def predict_cost(self, vessel, trade):
-        loading_time = vessel.get_loading_time(trade.cargo_type, trade.amount)
-        loading_cost = vessel.get_cost(vessel.get_loading_consumption(loading_time))
-        unloading_cost = vessel.get_cost(vessel.get_unloading_consumption(loading_time))
-        distance = self.headquarters.get_network_distance(trade.origin_port, trade.destination_port)
+    def _travel_fuel(self, vessel, origin, destination, laden):
+        distance = self.headquarters.get_network_distance(origin, destination)
+        if distance is None or not math.isfinite(distance):
+            return None, None
         travel_time = vessel.get_travel_time(distance)
-        travel_cost = vessel.get_cost(vessel.get_laden_consumption(travel_time, vessel.speed))
-        return loading_cost + unloading_cost + travel_cost
+        if not math.isfinite(travel_time) or travel_time < 0:
+            return None, None
+        if laden:
+            fuel = vessel.get_laden_consumption(travel_time, vessel.speed)
+        else:
+            fuel = vessel.get_ballast_consumption(travel_time, vessel.speed)
+        return travel_time, fuel
+
+    def schedule_operating_cost(self, vessel, schedule):
+        """Monetary fuel cost of executing the remaining schedule from now.
+
+        Walks pick-up / drop-off tasks in order and charges:
+        ballast or laden repositioning, idle waiting for time windows,
+        loading and unloading. Empty / missing schedules cost 0.
+        """
+        if schedule is None:
+            return 0.0
+        tasks = [task for task in schedule.get_simple_schedule() if task is not None]
+        if not tasks:
+            return 0.0
+
+        location = self._vessel_ready_location(vessel)
+        time = float(self.headquarters.current_time)
+        cargo_on_board = 0.0
+        total_fuel = 0.0
+
+        for kind, trade in tasks:
+            if kind == 'PICK_UP':
+                travel_time, fuel = self._travel_fuel(
+                    vessel, location, trade.origin_port, laden=cargo_on_board > 0)
+                if travel_time is None:
+                    return math.inf
+                total_fuel += fuel
+                time += travel_time
+                location = trade.origin_port
+
+                earliest = trade.earliest_pickup or 0
+                if time < earliest:
+                    wait = earliest - time
+                    total_fuel += vessel.get_idle_consumption(wait)
+                    time = earliest
+
+                load_time = vessel.get_loading_time(trade.cargo_type, trade.amount)
+                total_fuel += vessel.get_loading_consumption(load_time)
+                time += load_time
+                cargo_on_board += trade.amount
+            else:
+                travel_time, fuel = self._travel_fuel(
+                    vessel, location, trade.destination_port, laden=cargo_on_board > 0)
+                if travel_time is None:
+                    return math.inf
+                total_fuel += fuel
+                time += travel_time
+                location = trade.destination_port
+
+                earliest = trade.earliest_drop_off or 0
+                if time < earliest:
+                    wait = earliest - time
+                    total_fuel += vessel.get_idle_consumption(wait)
+                    time = earliest
+
+                unload_time = vessel.get_loading_time(trade.cargo_type, trade.amount)
+                total_fuel += vessel.get_unloading_consumption(unload_time)
+                time += unload_time
+                cargo_on_board = max(0.0, cargo_on_board - trade.amount)
+
+        cost = vessel.get_cost(total_fuel)
+        return cost if math.isfinite(cost) else math.inf
+
+    def estimate_trade(self, vessel, trade, schedule=None):
+        """Return (standalone, incremental) monetary costs, or None if infeasible.
+
+        standalone: cost of only this trade from the vessel's ready location
+        (no existing commitments).
+        incremental / marginal: extra cost of executing schedule-with-trade
+        versus the existing schedule. If schedule is None, the vessel's current
+        schedule is used.
+        """
+        try:
+            if trade.amount > vessel.capacity(trade.cargo_type):
+                return None
+        except (TypeError, ValueError, KeyError, AttributeError):
+            return None
+
+        base_schedule = vessel.schedule if schedule is None else schedule
+        try:
+            standalone = self._standalone_trade_cost(vessel, trade)
+            if standalone is None:
+                return None
+
+            with_trade = base_schedule.copy()
+            with_trade.add_transportation(trade)
+            if not with_trade.verify_schedule():
+                return None
+
+            base_cost = self.schedule_operating_cost(vessel, base_schedule)
+            new_cost = self.schedule_operating_cost(vessel, with_trade)
+            if not (math.isfinite(base_cost) and math.isfinite(new_cost)):
+                return None
+            incremental = new_cost - base_cost
+            # Tiny non-positive deltas from shared structure / noise: keep a
+            # positive quote so bidding never sees a free or negative job.
+            if incremental <= 0:
+                incremental = max(standalone * 1e-9, 1e-9)
+            if not (math.isfinite(standalone) and standalone > 0
+                    and math.isfinite(incremental) and incremental > 0):
+                return None
+            return standalone, incremental
+        except (TypeError, ValueError, KeyError, AttributeError, ArithmeticError):
+            return None
+
+    def _standalone_trade_cost(self, vessel, trade):
+        """Cost of performing only this trade from the vessel ready location."""
+        location = self._vessel_ready_location(vessel)
+        time = float(self.headquarters.current_time)
+        total_fuel = 0.0
+
+        travel_time, fuel = self._travel_fuel(
+            vessel, location, trade.origin_port, laden=False)
+        if travel_time is None:
+            return None
+        total_fuel += fuel
+        time += travel_time
+
+        earliest_pu = trade.earliest_pickup or 0
+        if time < earliest_pu:
+            wait = earliest_pu - time
+            total_fuel += vessel.get_idle_consumption(wait)
+            time = earliest_pu
+
+        load_time = vessel.get_loading_time(trade.cargo_type, trade.amount)
+        total_fuel += vessel.get_loading_consumption(load_time)
+        time += load_time
+
+        travel_time, fuel = self._travel_fuel(
+            vessel, trade.origin_port, trade.destination_port, laden=True)
+        if travel_time is None:
+            return None
+        total_fuel += fuel
+        time += travel_time
+
+        earliest_do = trade.earliest_drop_off or 0
+        if time < earliest_do:
+            wait = earliest_do - time
+            total_fuel += vessel.get_idle_consumption(wait)
+            time = earliest_do
+
+        unload_time = vessel.get_loading_time(trade.cargo_type, trade.amount)
+        total_fuel += vessel.get_unloading_consumption(unload_time)
+
+        cost = vessel.get_cost(total_fuel)
+        if not (math.isfinite(cost) and cost > 0):
+            return None
+        return cost
+
+    def predict_cost(self, vessel, trade, schedule=None):
+        """Single monetary quote for a trade (incremental / marginal cost).
+
+        Used by ScheduleProposal.costs and as a public rival-cost proxy.
+        If vessel is None, returns None (caller should abstain).
+        """
+        if vessel is None:
+            return None
+        estimate = self.estimate_trade(vessel, trade, schedule=schedule)
+        if estimate is None:
+            return None
+        return estimate[1]
 
 
 # ======================================================================================================
