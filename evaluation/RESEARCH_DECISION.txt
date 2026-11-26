@@ -1,0 +1,81 @@
+Bidding and opponent-modelling decision -- 17 November 2026
+
+Decision
+Do not promote learned pricing to the coursework submission yet. Keep the
+existing robust fallback. Keep the simple markup policy as the main research
+control and learned pricing as the model-based challenger. Fixed-prior pricing
+does not justify another finalist slot on this development evidence.
+
+Completed balanced development screen
+144 runs = four policies x 36 matched cases, with two independent seed blocks,
+three auction sizes, three fleet rotations and two opponent lineups. All runs
+completed successfully. These are development results, not a held-out test.
+
+Policy                  Mean income    Mean rank    Penalty cases
+Robust cost baseline      -7,159.23       1.639           0
+Simple markup             44,323.81       1.000           2
+Fixed-belief pricing      36,292.24       1.000           2
+Learned-belief pricing    43,212.63       1.000           1
+
+The learning contribution
+Learned pricing gains 6,920.39 mean income over the same pricing algorithm with
+fixed beliefs. However, it trails the simple markup control by 1,111.19. It beats
+the control in only 14/36 matched cases and trails it on average in both seed
+blocks (-166.04 and -2,056.34). All advanced policies rank first in every case,
+so these opponents do not distinguish their ranking quality.
+
+On 1,123 actual submitted-bid observations, learning reduces win Brier error
+from 0.32602 to 0.15150 against the unchanged prior on the SAME histories,
+features and bid prices. Lower is better. Both early and late errors improve.
+This is useful evidence that learning changes predictions in the right direction;
+it is not proof of out-of-sample calibration or optimal bidding.
+
+Participation and pricing
+Sole-bidder awards account for 99.89% of simple-markup revenue and 99.35% of
+learned-pricing revenue. Learned pricing has eight competitive wins across all
+36 cases, versus one for the simple control. These are gross revenue shares,
+not cost-attributed profit or causal estimates of what would happen with more
+competition. The gate requiring gains beyond sole bidding/weak opponents is
+not established by this screen. Two seed blocks are too few for promotion.
+
+Penalty investigation
+All five penalised policy/case combinations fail the same Singapore -> Long
+Beach contract (auction time 5760, amount 40715.212622955485) in seed 4100, size
+50, one-vessel fleet. No unscheduled awards or callback failures are recorded.
+Targeted unmodified-behaviour audits and separate event-removal counterfactuals
+are saved under results/bidding-model-investigation. review.json records the
+per-case outcomes and verifies replay/scenario agreement. A counterfactual is
+diagnostic evidence only: it does not erase official penalties or promote an agent.
+Completed: all five original-behaviour replays exactly reproduce income and
+penalty, each with one wrong-event removal. All five counterfactual repairs have
+zero penalty and fulfil the very same previously failed contract. Subsequent
+trajectories can change, so the resulting income changes are not an isolated
+estimate of profit lost to the defect. No production simulator code was modified.
+
+What to keep/change now
+- Keep censored-outcome learning and its evaluation; it has not simply failed.
+- Keep the simple pricing control; otherwise we would wrongly credit pricing
+  and trade-selection gains to opponent modelling.
+- Keep fixed-prior pricing only as an ablation, not the leading candidate.
+- Preserve the original agent and simulator. Do not blacklist this one route,
+  tune thresholds against it, or silently remove penalised runs.
+- Do not launch another broad parameter search from these two seeds.
+
+Next prerequisite for final selection
+Integrate the teammates' scheduling and monetary-cost adapters. Standalone and
+incremental costs are currently effectively identical on the idle-vessel adapter;
+these results do not establish the best cost blend for a full scheduler.
+Freeze simple markup, learned pricing and the robust reference against identical
+adapters. Predeclare fresh held-out seed blocks and include the reserved bounded
+insertion opponent. Retain original promotion requirements: reliability, no
+material penalty regression, supported ranking improvement, no supported income
+regression, and gains not confined to sole bidding or a weak opponent.
+If the event-queue defect remains in the official wheel, retain its measured
+effects in all selection results and share the separate reproducible diagnosis.
+
+Reproduce the review (after targeted replays finish)
+  .venv/Scripts/python evaluation/replay_research_penalties.py
+  .venv/Scripts/python evaluation/review_research.py
+Evidence: results/bidding-model-screen/report.json and
+          results/bidding-model-investigation/review.json
+This decision changes no submission file and makes no global-optimality claim.

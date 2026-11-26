@@ -1,0 +1,34 @@
+{
+  "protocol_version": 1,
+  "split": "integration",
+  "cases": [
+    {
+      "id": "integration-year-small-fleet",
+      "block": 1010,
+      "seed": 1010,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "opponents": "standard",
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "integration-large-auction",
+      "block": 1011,
+      "seed": 1011,
+      "months": 2,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "opponents": "low_markup",
+      "callback_timeout_seconds": 60
+    }
+  ]
+}

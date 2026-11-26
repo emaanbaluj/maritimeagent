@@ -1,0 +1,6487 @@
+{
+  "protocol_version": 1,
+  "split": "validation",
+  "suite": "tournament-v1",
+  "cases": [
+    {
+      "id": "validation-5000-20-lineup0-rotation0",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-20-lineup0-rotation1",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-20-lineup0-rotation2",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-20-lineup1-rotation0",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-20-lineup1-rotation1",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-20-lineup1-rotation2",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-50-lineup0-rotation0",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-50-lineup0-rotation1",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-50-lineup0-rotation2",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-50-lineup1-rotation0",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-50-lineup1-rotation1",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-50-lineup1-rotation2",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-140-lineup0-rotation0",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-140-lineup0-rotation1",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-140-lineup0-rotation2",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-140-lineup1-rotation0",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-140-lineup1-rotation1",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5000-140-lineup1-rotation2",
+      "block": 5000,
+      "seed": 5000,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-20-lineup0-rotation0",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-20-lineup0-rotation1",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-20-lineup0-rotation2",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-20-lineup1-rotation0",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-20-lineup1-rotation1",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-20-lineup1-rotation2",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-50-lineup0-rotation0",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-50-lineup0-rotation1",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-50-lineup0-rotation2",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-50-lineup1-rotation0",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-50-lineup1-rotation1",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-50-lineup1-rotation2",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-140-lineup0-rotation0",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-140-lineup0-rotation1",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-140-lineup0-rotation2",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-140-lineup1-rotation0",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-140-lineup1-rotation1",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5001-140-lineup1-rotation2",
+      "block": 5001,
+      "seed": 5001,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-20-lineup0-rotation0",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-20-lineup0-rotation1",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-20-lineup0-rotation2",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-20-lineup1-rotation0",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-20-lineup1-rotation1",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-20-lineup1-rotation2",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-50-lineup0-rotation0",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-50-lineup0-rotation1",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-50-lineup0-rotation2",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-50-lineup1-rotation0",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-50-lineup1-rotation1",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-50-lineup1-rotation2",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-140-lineup0-rotation0",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-140-lineup0-rotation1",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-140-lineup0-rotation2",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-140-lineup1-rotation0",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-140-lineup1-rotation1",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5002-140-lineup1-rotation2",
+      "block": 5002,
+      "seed": 5002,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-20-lineup0-rotation0",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-20-lineup0-rotation1",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-20-lineup0-rotation2",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-20-lineup1-rotation0",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-20-lineup1-rotation1",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-20-lineup1-rotation2",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-50-lineup0-rotation0",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-50-lineup0-rotation1",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-50-lineup0-rotation2",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-50-lineup1-rotation0",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-50-lineup1-rotation1",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-50-lineup1-rotation2",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-140-lineup0-rotation0",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-140-lineup0-rotation1",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-140-lineup0-rotation2",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-140-lineup1-rotation0",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-140-lineup1-rotation1",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5003-140-lineup1-rotation2",
+      "block": 5003,
+      "seed": 5003,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-20-lineup0-rotation0",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-20-lineup0-rotation1",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-20-lineup0-rotation2",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-20-lineup1-rotation0",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-20-lineup1-rotation1",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-20-lineup1-rotation2",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-50-lineup0-rotation0",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-50-lineup0-rotation1",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-50-lineup0-rotation2",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-50-lineup1-rotation0",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-50-lineup1-rotation1",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-50-lineup1-rotation2",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-140-lineup0-rotation0",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-140-lineup0-rotation1",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-140-lineup0-rotation2",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-140-lineup1-rotation0",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-140-lineup1-rotation1",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5004-140-lineup1-rotation2",
+      "block": 5004,
+      "seed": 5004,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-20-lineup0-rotation0",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-20-lineup0-rotation1",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-20-lineup0-rotation2",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-20-lineup1-rotation0",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-20-lineup1-rotation1",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-20-lineup1-rotation2",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-50-lineup0-rotation0",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-50-lineup0-rotation1",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-50-lineup0-rotation2",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-50-lineup1-rotation0",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-50-lineup1-rotation1",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-50-lineup1-rotation2",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-140-lineup0-rotation0",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-140-lineup0-rotation1",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-140-lineup0-rotation2",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-140-lineup1-rotation0",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-140-lineup1-rotation1",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5005-140-lineup1-rotation2",
+      "block": 5005,
+      "seed": 5005,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-20-lineup0-rotation0",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-20-lineup0-rotation1",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-20-lineup0-rotation2",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-20-lineup1-rotation0",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-20-lineup1-rotation1",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-20-lineup1-rotation2",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-50-lineup0-rotation0",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-50-lineup0-rotation1",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-50-lineup0-rotation2",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-50-lineup1-rotation0",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-50-lineup1-rotation1",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-50-lineup1-rotation2",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-140-lineup0-rotation0",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-140-lineup0-rotation1",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-140-lineup0-rotation2",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-140-lineup1-rotation0",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-140-lineup1-rotation1",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5006-140-lineup1-rotation2",
+      "block": 5006,
+      "seed": 5006,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-20-lineup0-rotation0",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-20-lineup0-rotation1",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-20-lineup0-rotation2",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-20-lineup1-rotation0",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-20-lineup1-rotation1",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-20-lineup1-rotation2",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-50-lineup0-rotation0",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-50-lineup0-rotation1",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-50-lineup0-rotation2",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-50-lineup1-rotation0",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-50-lineup1-rotation1",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-50-lineup1-rotation2",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-140-lineup0-rotation0",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-140-lineup0-rotation1",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-140-lineup0-rotation2",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-140-lineup1-rotation0",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-140-lineup1-rotation1",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5007-140-lineup1-rotation2",
+      "block": 5007,
+      "seed": 5007,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-20-lineup0-rotation0",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-20-lineup0-rotation1",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-20-lineup0-rotation2",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-20-lineup1-rotation0",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-20-lineup1-rotation1",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-20-lineup1-rotation2",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-50-lineup0-rotation0",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-50-lineup0-rotation1",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-50-lineup0-rotation2",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-50-lineup1-rotation0",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-50-lineup1-rotation1",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-50-lineup1-rotation2",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-140-lineup0-rotation0",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-140-lineup0-rotation1",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-140-lineup0-rotation2",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-140-lineup1-rotation0",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-140-lineup1-rotation1",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5008-140-lineup1-rotation2",
+      "block": 5008,
+      "seed": 5008,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-20-lineup0-rotation0",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-20-lineup0-rotation1",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-20-lineup0-rotation2",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-20-lineup1-rotation0",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-20-lineup1-rotation1",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-20-lineup1-rotation2",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 20,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-50-lineup0-rotation0",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-50-lineup0-rotation1",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-50-lineup0-rotation2",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-50-lineup1-rotation0",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-50-lineup1-rotation1",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-50-lineup1-rotation2",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 50,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-140-lineup0-rotation0",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-140-lineup0-rotation1",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-140-lineup0-rotation2",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "selective",
+        "switching"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-140-lineup1-rotation0",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 0,
+        "aframax": 1,
+        "vlcc": 0
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        }
+      ],
+      "rotation": 0,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-140-lineup1-rotation1",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 1,
+        "aframax": 1,
+        "vlcc": 1
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        },
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        }
+      ],
+      "rotation": 1,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    },
+    {
+      "id": "validation-5009-140-lineup1-rotation2",
+      "block": 5009,
+      "seed": 5009,
+      "months": 12,
+      "trades_per_auction": 140,
+      "fleet": {
+        "suezmax": 2,
+        "aframax": 2,
+        "vlcc": 2
+      },
+      "fleet_assignments": [
+        {
+          "suezmax": 2,
+          "aframax": 2,
+          "vlcc": 2
+        },
+        {
+          "suezmax": 0,
+          "aframax": 1,
+          "vlcc": 0
+        },
+        {
+          "suezmax": 1,
+          "aframax": 1,
+          "vlcc": 1
+        }
+      ],
+      "rotation": 2,
+      "opponents": "standard",
+      "opponent_policies": [
+        "cost",
+        "selective"
+      ],
+      "callback_timeout_seconds": 60
+    }
+  ]
+}

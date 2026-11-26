@@ -1,0 +1,18 @@
+Hi, I found a reproducible event-queue issue in the course-provided MABLE
+0.0.13.post3 wheel. If two different events share a timestamp, EventQueue.remove
+can remove the wrong event, including an event belonging to another ship.
+
+The attached short script reproduces it without any shipping-agent code or map
+resources: queue A and B at time 10, remove B, and B remains instead of A.
+The different-timestamp control passes. It also reproduces with real IdleEvents.
+All 33 installed MABLE Python source files match the supplied wheel exactly.
+
+The cause appears to be EventItem's event field having compare=False, so wrapper
+equality uses only time, while removal uses list.remove. In a full simulation,
+before/after logging confirmed a different ship's event was removed. A diagnostic
+event-specific removal change eliminated that scenario's penalty.
+
+Could you confirm whether the tournament server uses this build and whether this
+will be fixed centrally? I have not changed the installed simulator or added a
+patch to the submission agent. Reproduction steps, wheel hash and the limits of
+the finding are in REPORT.txt.
