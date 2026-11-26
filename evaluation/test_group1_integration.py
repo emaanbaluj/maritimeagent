@@ -34,6 +34,10 @@ class IntegrationTests(unittest.TestCase):
         company.propose_schedules = Mock(return_value=SimpleNamespace(
             scheduled_trades=trades, costs=quotes, schedules={}))
         company.apply_schedules = Mock()
+        # receive() hands awards to the post-auction planner, which is tested
+        # in tests/; stub it here so these tests cover only the auction layer.
+        company._post_auction = Mock(spec=agent.PostAuctionPlanner)
+        company._post_auction.last_result = SimpleNamespace(unscheduled=[])
         return company
 
     def test_default_prices_only_scheduler_selected_work(self):
@@ -82,15 +86,27 @@ class IntegrationTests(unittest.TestCase):
         before = company.beliefs['Rival'].weights[:]
         company.receive([], {})
         self.assertNotEqual(before, company.beliefs['Rival'].weights)
+        company._post_auction.receive.assert_called_once_with(company, [])
         company.apply_schedules.assert_not_called()
         company.propose_schedules.assert_not_called()
 
-    def test_receive_preserves_team_scheduling_path(self):
+    def test_receive_delegates_awards_to_post_auction_planner(self):
+        # Awards are scheduled by the post-auction planner, not by re-running
+        # the pre-auction proposal, which assumed every bid would win.
         trade = Trade()
         company = self.company([trade], {trade: 100})
+        contract = SimpleNamespace(trade=trade, payment=150)
+        company.receive([contract], None)
+        company._post_auction.receive.assert_called_once_with(company, [contract])
+        company.propose_schedules.assert_not_called()
+        self.assertEqual(company.diagnostics['unscheduled_awards'], 0)
+
+    def test_unscheduled_awards_are_counted(self):
+        trade = Trade()
+        company = self.company([trade], {trade: 100})
+        company._post_auction.last_result = SimpleNamespace(unscheduled=[trade])
         company.receive([SimpleNamespace(trade=trade, payment=150)], None)
-        company.propose_schedules.assert_called_once_with([trade])
-        company.apply_schedules.assert_called_once_with({})
+        self.assertEqual(company.diagnostics['unscheduled_awards'], 1)
 
     def test_own_bid_equal_payment_is_not_used_as_winner_bid(self):
         trade = Trade()
