@@ -9,27 +9,28 @@ from mable.event_management import CargoTransferEvent
 from mable.simulation_space.universe import OnJourney
 from loguru import logger
 
-## DEFAULT IMPLEMENTATION ##
 
 class Company1(TradingCompany):
     def __init__(self, fleet, name):
         super().__init__(fleet, name)
-        # Post-auction scheduling state (awards, pre_inform forecasts); see the POST-AUCTION sections below.
+        # Post-auction scheduling state (awards, pre_inform forecasts)
         self._post_auction = PostAuctionPlanner()
+        # PRE-AUCTION: independent search state; does not change live vessel schedules.
+        self._pre_auction = PreAuctionPlanner()
 
     def pre_inform(self, trades, time):
-        # Post-auction positioning uses the announced trades: keep this line when changing pre_inform.
+        # Post-auction positioning uses the announced trades to choose between near-equal plans, but the trades are never scheduled.
         self._post_auction.record_forecast(trades, time)
 
     def inform(self, trades, *args, **kwargs):
         proposed_scheduling = self.propose_schedules(trades)
-        scheduled_trades = proposed_scheduling.scheduled_trades
-        trades_and_costs = [
-            (x, proposed_scheduling.costs[x]) if x in proposed_scheduling.costs
-            else (x, 1000)
-            for x in scheduled_trades]
-        bids = [Bid(amount=cost, trade=one_trade) for one_trade, cost in trades_and_costs]
-        return bids
+        # Deliberately simple cost-based bidding interface: the bidding teammate
+        # can consume proposed_scheduling.costs and implement robust prices.
+        # Never silently fall back to a made-up 1000 bid.
+        return [Bid(amount=max(1.0, proposed_scheduling.costs[trade]), trade=trade)
+                for trade in proposed_scheduling.scheduled_trades
+                if trade in proposed_scheduling.costs
+                and math.isfinite(proposed_scheduling.costs[trade])]
 
     def receive(self, contracts, auction_ledger=None, *args, **kwargs):
         # Post-auction scheduling: schedule the contracts actually won around the existing commitments and
@@ -37,29 +38,7 @@ class Company1(TradingCompany):
         self._post_auction.receive(self, contracts)
 
     def propose_schedules(self, trades):
-        schedules = {}
-        scheduled_trades = []
-        i = 0
-        while i < len(trades):
-            current_trade = trades[i]
-            is_assigned = False
-            costs = {}
-            j = 0
-            while j < len(self._fleet) and not is_assigned:
-                current_vessel = self._fleet[j]
-                print("idle" + str(current_vessel.get_idle_consumption(10)))
-                print("idle" + str(current_vessel.get_ballast_consumption(10,100)))
-                current_vessel_schedule = schedules.get(current_vessel, current_vessel.schedule)
-                new_schedule = current_vessel_schedule.copy()
-                new_schedule.add_transportation(current_trade)
-                if new_schedule.verify_schedule():
-                    schedules[current_vessel] = new_schedule
-                    scheduled_trades.append(current_trade)
-                    is_assigned = True
-                    costs[current_trade] = self.predict_cost(current_vessel, current_trade)
-                j += 1
-            i += 1
-        return ScheduleProposal(schedules, scheduled_trades, costs)
+        return self._pre_auction.propose_schedules(self, trades)
 
 
     def predict_cost(self, vessel, trade):
@@ -866,3 +845,302 @@ class PostAuctionPlanner:
             logger.warning(f"post-auction: award {_describe(trade)} NOT scheduled ({reason}); estimated default "
                            f"fuel charge {default_fuel:.1f}")
         return result
+
+
+# ======================================================================================================
+# PRE-AUCTION ROUTE OPTIMISATION (Company1.propose_schedules)
+#
+# A stand-alone, read-only planner for available (not yet won) trades. It shares
+# only the tested vessel snapshot and voyage/fuel model with the post-auction
+# component. The three switchable modes are greedy, multi_start and annealing.
+# All candidates are verified by MABLE before they are exposed for bidding.
+# ======================================================================================================
+
+@dataclass(frozen=True)
+class PreAuctionSettings:
+    mode: str = "annealing"  # "greedy", "multi_start", "annealing"
+    restarts: int = 6
+    local_steps: int = 16
+    max_seconds: float = 6.0
+    max_evaluations: int = 15_000
+    seed: int = 23
+
+
+@dataclass
+class PreAuctionPlan:
+    label: str
+    ordering: tuple
+    routes: list
+    evaluations: list
+    insertions: list
+    assigned: list
+    marginal_costs: dict
+    total_cost: float = 0.0
+
+    @property
+    def count(self):
+        return len(self.assigned)
+
+
+@dataclass(frozen=True)
+class PreAuctionResult:
+    mode: str
+    available: int
+    scheduled: int
+    incremental_cost: float
+    label: str
+    candidates: int
+    evaluations: int
+    runtime: float
+
+
+class PreAuctionSearch:
+    """Incremental-cost insertion over vessels, pickup positions and drop-off positions.
+
+    Search states and routes are private copies: no mutation of the live fleet.
+    Existing tasks remain in their original relative order and their in-progress
+    first task is protected by Schedule.get_insertion_points().
+    """
+
+    def __init__(self, states, context, settings, deadline):
+        self.states = states
+        self.ctx = context
+        self.settings = settings
+        self.deadline = deadline
+        self.base = [simulate_route(state, state.tasks, context) for state in states]
+        # Reject new work for a vessel if the fast model cannot verify its live route.
+        self.eligible = [state for state in states if self.base[state.index] is not None]
+
+    def exhausted(self):
+        return (self.ctx.evaluations >= self.settings.max_evaluations
+                or perf_counter() >= self.deadline)
+
+    def construct(self, ordering, label):
+        """Greedy minimum marginal-cost insertion in the given trade order.
+
+        A partial plan is valid even when the search budget is exhausted; it
+        simply declines to bid on trades it has not assessed.
+        """
+        plan = PreAuctionPlan(label, tuple(ordering),
+                              [state.tasks for state in self.states], list(self.base),
+                              [[] for _ in self.states], [], {})
+        for trade in ordering:
+            if self.exhausted():
+                break
+            pick, drop = Task(trade, True), Task(trade, False)
+            best = None
+            for state in self.eligible:
+                if not state.can_carry(trade):
+                    continue
+                index = state.index
+                route = plan.routes[index]
+                old = plan.evaluations[index]
+                # `get_insertion_points()` protects an operation already under way.
+                first = min(state.vessel.schedule.get_insertion_points())
+                for pickup in range(first, len(route) + 2):
+                    for delivery in range(pickup, len(route) + 2):
+                        if self.exhausted():
+                            break
+                        candidate = (route[:pickup - 1] + (pick,)
+                                     + route[pickup - 1:delivery - 1] + (drop,)
+                                     + route[delivery - 1:])
+                        evaluated = simulate_route(state, candidate, self.ctx)
+                        if evaluated is None:
+                            continue
+                        delta = (evaluated.cost - old.cost
+                                 - state.idle_rate * (evaluated.end_time - old.end_time))
+                        # Changing a live schedule has a once-per-vessel reissue cost.
+                        if not plan.insertions[index]:
+                            delta += state.reissue_surcharge
+                        if best is None or delta < best[0]:
+                            best = (delta, index, pickup, delivery, candidate, evaluated)
+                    if self.exhausted():
+                        break
+                if self.exhausted():
+                    break
+            if best is None:
+                continue
+            delta, index, pickup, delivery, candidate, evaluated = best
+            plan.routes[index] = candidate
+            plan.evaluations[index] = evaluated
+            plan.insertions[index].append((trade, pickup, delivery))
+            plan.assigned.append(trade)
+            plan.marginal_costs[trade] = max(0.0, delta)
+            plan.total_cost += delta
+        return plan
+
+
+class PreAuctionPlanner:
+    """Pre-auction route search with greedy, multi-start and annealing ablations.
+
+    Optimisation goal: maximise feasible trade coverage first, then minimise
+    incremental fleet cost. Bidding remains a separate decision: the marginal
+    amounts are cost *estimates*, not risk-free stand-alone prices when only a
+    subset of simultaneous bids wins.
+    """
+
+    def __init__(self, settings=None):
+        self.settings = PreAuctionSettings() if settings is None else settings
+        if self.settings.mode not in ("greedy", "multi_start", "annealing"):
+            raise ValueError("Unknown pre-auction mode: " + str(self.settings.mode))
+        self.last_result = None
+
+    @staticmethod
+    def _rank(plan):
+        return (plan.count, -plan.total_cost)
+
+    @staticmethod
+    def _energy(plan, count, missing_penalty):
+        return missing_penalty * (count - plan.count) + plan.total_cost
+
+    def _orderings(self, trades, rng):
+        """Include the original greedy run, useful deadline heuristics, then random starts."""
+        starts = [("input order", list(trades))]
+        starts.append(("pickup deadline", sorted(
+            trades, key=lambda t: math.inf if _window(t)[1] is None else _window(t)[1])))
+        starts.append(("earliest pickup", sorted(
+            trades, key=lambda t: -math.inf if _window(t)[0] is None else _window(t)[0])))
+        starts.append(("largest first", sorted(trades, key=lambda t: -t.amount)))
+        while len(starts) < self.settings.restarts:
+            ordering = list(trades)
+            rng.shuffle(ordering)
+            starts.append(("shuffle " + str(len(starts) - 3), ordering))
+        return starts[:max(1, self.settings.restarts)]
+
+    @staticmethod
+    def _neighbour(ordering, rng):
+        """Swap two requests or relocate one request to another position."""
+        changed = list(ordering)
+        if len(changed) < 2:
+            return changed
+        a, b = rng.sample(range(len(changed)), 2)
+        if rng.random() < 0.5:
+            changed[a], changed[b] = changed[b], changed[a]
+        else:
+            changed.insert(b, changed.pop(a))
+        return changed
+
+    @staticmethod
+    def _materialise(plan, states):
+        """Replay each insertion on a fresh MABLE schedule; validate all task orders."""
+        schedules = {}
+        owners = {}
+        for state in states:
+            insertions = plan.insertions[state.index]
+            schedule = state.vessel.schedule.copy()
+            if insertions:
+                for trade, pickup, delivery in insertions:
+                    schedule.add_transportation(trade, pickup, delivery)
+                if not schedule.verify_schedule():
+                    raise ValueError("MABLE rejected pre-auction plan for " + str(state.vessel.name))
+                actual = tuple(Task(trade, kind == "PICK_UP") for kind, trade in schedule.get_simple_schedule())
+                if actual != plan.routes[state.index]:
+                    raise ValueError("Pre-auction task order differs from MABLE schedule")
+                schedules[state.vessel] = schedule
+            # Check against both changed and unchanged live vessels.
+            for trade in schedule.get_scheduled_trades():
+                if trade in owners:
+                    raise ValueError("A trade is already scheduled on another vessel")
+                owners[trade] = state.vessel
+        return schedules
+
+    def _fallback(self, trades, states, context):
+        """Use only the MABLE verifier if the fast cost model disagrees with it."""
+        schedules, assigned, costs = {}, [], {}
+        occupied = {existing for state in states
+                    for existing in state.vessel.schedule.get_scheduled_trades()}
+        for trade in trades:
+            if trade in occupied:
+                continue
+            for state in states:
+                if not state.can_carry(trade):
+                    continue
+                old = schedules.get(state.vessel, state.vessel.schedule)
+                proposed = old.copy()
+                try:
+                    proposed.add_transportation(trade)
+                    valid = proposed.verify_schedule()
+                except ValueError:
+                    valid = False
+                if valid:
+                    schedules[state.vessel] = proposed
+                    assigned.append(trade)
+                    occupied.add(trade)
+                    # Conservative direct-trip fallback, not a bundle-cost quote.
+                    vessel = state.vessel
+                    length = vessel.get_travel_time(context.distance(
+                        trade.origin_port, trade.destination_port))
+                    handling = vessel.get_loading_time(trade.cargo_type, trade.amount)
+                    costs[trade] = vessel.get_cost(vessel.get_laden_consumption(length, vessel.speed)
+                                                   + vessel.get_loading_consumption(handling)
+                                                   + vessel.get_unloading_consumption(handling))
+                    break
+        return ScheduleProposal(schedules, assigned, costs)
+
+    def propose_schedules(self, company, trades):
+        started = perf_counter()
+        if not trades or not company.fleet:
+            self.last_result = PreAuctionResult(self.settings.mode, len(trades), 0, 0.0,
+                                                "empty", 0, 0, perf_counter() - started)
+            return ScheduleProposal({}, [], {})
+        # TimeWindowTrade is hashable in MABLE, but never assume that incoming
+        # auction lists are free of equal trades. MABLE forbids double assignment.
+        unique = []
+        for trade in trades:
+            if trade not in unique:
+                unique.append(trade)
+        context = RouteContext(company.headquarters, company.headquarters.current_time)
+        states = [snapshot_vessel(index, vessel, context) for index, vessel in enumerate(company.fleet)]
+        search = PreAuctionSearch(states, context, self.settings, started + self.settings.max_seconds)
+        rng = random.Random(self.settings.seed + int(context.now))
+        orderings = self._orderings(unique, rng)
+        plans = []
+        for label, ordering in orderings:
+            if plans and (self.settings.mode == "greedy" or search.exhausted()):
+                break
+            plans.append(search.construct(ordering, label))
+        if self.settings.mode == "annealing" and len(unique) > 1 and plans:
+            best = max(plans, key=self._rank)
+            current = best
+            # Missing a feasible trade is strongly penalised. This penalty is
+            # for exploration only; final selection remains lexicographic.
+            penalty = max(10_000.0, 2.0 * abs(best.total_cost) + 1.0)
+            temperature = max(1.0, abs(best.total_cost) * 0.1)
+            for step in range(self.settings.local_steps):
+                if search.exhausted():
+                    break
+                neighbour = self._neighbour(current.ordering, rng)
+                candidate = search.construct(neighbour, "anneal " + str(step + 1))
+                plans.append(candidate)
+                diff = (self._energy(candidate, len(unique), penalty)
+                        - self._energy(current, len(unique), penalty))
+                if diff <= 0 or rng.random() < math.exp(-diff / temperature):
+                    current = candidate
+                temperature = max(0.01, temperature * 0.85)
+
+        chosen = None
+        proposed = None
+        for candidate in sorted(plans, key=self._rank, reverse=True):
+            if not candidate.assigned:
+                continue
+            try:
+                schedules = self._materialise(candidate, states)
+            except ValueError as exc:
+                logger.warning(f"pre-auction: discarding model/MABLE mismatch ({exc})")
+                continue
+            chosen = candidate
+            proposed = ScheduleProposal(schedules, list(candidate.assigned), dict(candidate.marginal_costs))
+            break
+        if proposed is None:
+            logger.warning("pre-auction: no verified search plan; using MABLE-only append fallback")
+            proposed = self._fallback(unique, states, context)
+        runtime = perf_counter() - started
+        self.last_result = PreAuctionResult(self.settings.mode, len(unique),
+                                            len(proposed.scheduled_trades),
+                                            0.0 if chosen is None else chosen.total_cost,
+                                            "fallback" if chosen is None else chosen.label,
+                                            len(plans), context.evaluations, runtime)
+        logger.info(f"pre-auction: {len(proposed.scheduled_trades)}/{len(unique)} bids feasible "
+                    f"({self.last_result.label}, {len(plans)} plans, "
+                    f"{context.evaluations} evaluations, {runtime:.2f}s)")
+        return proposed
