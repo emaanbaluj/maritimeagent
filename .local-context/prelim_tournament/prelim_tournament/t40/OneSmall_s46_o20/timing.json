@@ -1,0 +1,488 @@
+{
+  "wall_seconds": 3946.5,
+  "agent_calls": {
+    "Company2.inform": {
+      "calls": 13,
+      "seconds": 747.25,
+      "max": 60.01,
+      "timeouts": 12,
+      "errors": 0
+    },
+    "Company17.inform": {
+      "calls": 13,
+      "seconds": 600.64,
+      "max": 60.0,
+      "timeouts": 1,
+      "errors": 0
+    },
+    "Company8.inform": {
+      "calls": 13,
+      "seconds": 466.93,
+      "max": 36.78,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company3.inform": {
+      "calls": 13,
+      "seconds": 437.39,
+      "max": 45.04,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company11.inform": {
+      "calls": 13,
+      "seconds": 414.03,
+      "max": 45.9,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company7.inform": {
+      "calls": 13,
+      "seconds": 330.29,
+      "max": 33.81,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company14.inform": {
+      "calls": 13,
+      "seconds": 196.14,
+      "max": 23.82,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company6.inform": {
+      "calls": 13,
+      "seconds": 160.57,
+      "max": 14.13,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company20.inform": {
+      "calls": 13,
+      "seconds": 127.98,
+      "max": 15.01,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company12.inform": {
+      "calls": 13,
+      "seconds": 122.82,
+      "max": 15.15,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company22.inform": {
+      "calls": 13,
+      "seconds": 98.31,
+      "max": 11.25,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company5.inform": {
+      "calls": 13,
+      "seconds": 54.29,
+      "max": 5.31,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company5.receive": {
+      "calls": 13,
+      "seconds": 48.71,
+      "max": 4.4,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company18.inform": {
+      "calls": 13,
+      "seconds": 41.35,
+      "max": 5.07,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company19.inform": {
+      "calls": 13,
+      "seconds": 16.16,
+      "max": 1.7,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company12.receive": {
+      "calls": 13,
+      "seconds": 13.21,
+      "max": 2.13,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company9.inform": {
+      "calls": 13,
+      "seconds": 11.52,
+      "max": 1.14,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company13.pre_inform": {
+      "calls": 12,
+      "seconds": 7.82,
+      "max": 1.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company13.inform": {
+      "calls": 13,
+      "seconds": 7.65,
+      "max": 1.63,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company21.inform": {
+      "calls": 13,
+      "seconds": 6.82,
+      "max": 2.73,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company16.inform": {
+      "calls": 13,
+      "seconds": 6.28,
+      "max": 0.71,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company4.inform": {
+      "calls": 13,
+      "seconds": 5.65,
+      "max": 0.54,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company1.inform": {
+      "calls": 13,
+      "seconds": 4.69,
+      "max": 0.42,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company10.inform": {
+      "calls": 13,
+      "seconds": 3.93,
+      "max": 0.4,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company15.inform": {
+      "calls": 13,
+      "seconds": 3.26,
+      "max": 0.32,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company5.pre_inform": {
+      "calls": 12,
+      "seconds": 2.95,
+      "max": 2.95,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company11.receive": {
+      "calls": 13,
+      "seconds": 1.56,
+      "max": 0.59,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company1.receive": {
+      "calls": 13,
+      "seconds": 1.29,
+      "max": 0.18,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company17.receive": {
+      "calls": 13,
+      "seconds": 1.23,
+      "max": 0.1,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company14.receive": {
+      "calls": 13,
+      "seconds": 1.06,
+      "max": 0.42,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company9.receive": {
+      "calls": 13,
+      "seconds": 0.81,
+      "max": 0.19,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company6.receive": {
+      "calls": 13,
+      "seconds": 0.47,
+      "max": 0.4,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company20.receive": {
+      "calls": 13,
+      "seconds": 0.46,
+      "max": 0.08,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company18.receive": {
+      "calls": 13,
+      "seconds": 0.24,
+      "max": 0.05,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company22.receive": {
+      "calls": 13,
+      "seconds": 0.19,
+      "max": 0.03,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company3.receive": {
+      "calls": 13,
+      "seconds": 0.15,
+      "max": 0.02,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company16.receive": {
+      "calls": 13,
+      "seconds": 0.13,
+      "max": 0.02,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company7.receive": {
+      "calls": 13,
+      "seconds": 0.11,
+      "max": 0.07,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company2.receive": {
+      "calls": 13,
+      "seconds": 0.08,
+      "max": 0.04,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company8.receive": {
+      "calls": 13,
+      "seconds": 0.06,
+      "max": 0.01,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company21.receive": {
+      "calls": 13,
+      "seconds": 0.06,
+      "max": 0.02,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company13.receive": {
+      "calls": 13,
+      "seconds": 0.04,
+      "max": 0.01,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company4.receive": {
+      "calls": 13,
+      "seconds": 0.03,
+      "max": 0.01,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company19.receive": {
+      "calls": 13,
+      "seconds": 0.02,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company15.receive": {
+      "calls": 13,
+      "seconds": 0.02,
+      "max": 0.01,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company10.receive": {
+      "calls": 13,
+      "seconds": 0.01,
+      "max": 0.01,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company0.receive": {
+      "calls": 13,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company12.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company17.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company8.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company6.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company9.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company14.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company0.inform": {
+      "calls": 13,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company20.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company1.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company4.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company16.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company15.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company18.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company22.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company2.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company7.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company11.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company3.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company21.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company10.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company19.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "Company0.pre_inform": {
+      "calls": 12,
+      "seconds": 0.0,
+      "max": 0.0,
+      "timeouts": 0,
+      "errors": 0
+    }
+  }
+}

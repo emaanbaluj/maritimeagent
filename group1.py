@@ -125,8 +125,15 @@ class Company1(TradingCompany):
         self.snapshot = []        # Public costs and our bid BEFORE the auction.
         self.round_number = 0
         self.diagnostics = Counter()
-        # Post-auction scheduling state (awards, pre_inform forecasts)
-        self._post_auction = PostAuctionPlanner()
+        # Scheduling and learning share ONE receive() callback. Reserve a
+        # quarter of the planner's usual time allocation for our updates and
+        # callback overhead, rather than giving each component a full budget.
+        # Fractions scale with the simulator's timeout, including short tests;
+        # the teammate's planner algorithm and standalone defaults stay intact.
+        planner_defaults = PostAuctionSettings()
+        self._post_auction = PostAuctionPlanner(PostAuctionSettings(
+            search_fraction=0.75 * planner_defaults.search_fraction,
+            finalise_fraction=0.75 * planner_defaults.finalise_fraction))
         # PRE-AUCTION: independent search state; does not change live vessel schedules.
         self._pre_auction = PreAuctionPlanner()
 
@@ -140,30 +147,88 @@ class Company1(TradingCompany):
         return isinstance(value, (int, float)) and math.isfinite(value) and value > 0
 
     def _proposal_bid_cost(self, proposal, trade):
-        """Read the team's quote; never invent a fallback such as 1000.
+        """Price a job without assuming other newly offered jobs will be won.
 
-        The starter scheduler resets its costs dictionary inside the trade loop.
-        If its quote is missing, recover the assigned vessel from its returned
-        schedule and call the SAME team estimator. No route or cost formula is
-        changed here. Once the scheduler returns all costs this fallback is idle.
-        An explicit invalid quote causes abstention, not a silent replacement.
+        Proposal costs are sequential bundle deltas, not independent quotes.
+        Keep the proposed vessel and relative task order, but remove every OTHER
+        new job when checking this bid. Existing commitments remain in place.
+        The resulting cost floor uses the team's standalone estimator and route
+        cost model, including its schedule-reissue surcharge. No team-owned cost
+        formula or route search is changed. Invalid singleton plans abstain.
         """
-        if trade in proposal.costs:
-            return proposal.costs[trade]
+        bundle_cost = proposal.costs.get(trade)
+        if bundle_cost is not None and (
+                not isinstance(bundle_cost, (int, float))
+                or not math.isfinite(bundle_cost) or bundle_cost < 0):
+            return None
         key = trade_key(trade)
         for vessel, schedule in proposal.schedules.items():
             if any(trade_key(task_trade) == key
                    for _, task_trade in schedule.get_simple_schedule()):
-                return self.predict_cost(vessel, trade)
+                independent = self._independent_bid_cost(vessel, trade, schedule)
+                if not self._valid_bid_cost(independent):
+                    return None
+                quote = max(independent, bundle_cost or 0.0)
+                if bundle_cost is not None and quote > bundle_cost:
+                    self.diagnostics['bundle_cost_floors_raised'] += 1
+                return quote
         return None
+
+    def _independent_bid_cost(self, vessel, trade, proposed_schedule):
+        """Verify and cost the singleton projection on a COPY of our schedule.
+
+        This removes the reproduced dependency on another new job's repositioning.
+        It is not a proof of profitability for every award subset: estimates and
+        the post-auction planner can still differ. No live schedule is applied.
+        """
+        try:
+            current = vessel.schedule
+            existing = {trade_key(t) for _, t in current.get_simple_schedule()}
+            key = trade_key(trade)
+            if key in existing:
+                return None  # Never bid again for an existing commitment.
+            projected = [(kind, t) for kind, t in proposed_schedule.get_simple_schedule()
+                         if trade_key(t) in existing or trade_key(t) == key]
+            pickups = [i + 1 for i, (kind, t) in enumerate(projected)
+                       if kind == 'PICK_UP' and trade_key(t) == key]
+            drops = [i + 1 for i, (kind, t) in enumerate(projected)
+                     if kind == 'DROP_OFF' and trade_key(t) == key]
+            if len(pickups) != 1 or len(drops) != 1 or pickups[0] >= drops[0]:
+                return None
+            singleton = current.copy()
+            # MABLE's drop-off index refers to the schedule before pickup was
+            # inserted; hence the -1 relative to the final projected task order.
+            singleton.add_transportation(trade, pickups[0], drops[0] - 1)
+            if not singleton.verify_schedule():
+                return None
+            signature = lambda tasks: [(kind, trade_key(t)) for kind, t in tasks]
+            if signature(singleton.get_simple_schedule()) != signature(projected):
+                return None
+            context = RouteContext(self.headquarters, self.headquarters.current_time)
+            state = snapshot_vessel(0, vessel, context)
+            base = simulate_route(state, state.tasks, context)
+            alone = simulate_route(state, tuple(Task(t, kind == 'PICK_UP')
+                                                for kind, t in projected), context)
+            standalone = self._standalone_trade_cost(vessel, trade)
+            if base is None or alone is None or not self._valid_bid_cost(standalone):
+                return None
+            incremental = (alone.cost - base.cost
+                           - state.idle_rate * (alone.end_time - base.end_time)
+                           + state.reissue_surcharge)
+            if not math.isfinite(incremental):
+                return None
+            return max(standalone, incremental)
+        except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError):
+            self.diagnostics['singleton_quote_failures'] += 1
+            return None
 
     def inform(self, trades, *args, **kwargs):
         """Ask scheduling for feasible work, then price only that work.
 
         This integration deliberately leaves plan selection with the scheduler.
         The optional learned policy changes prices, not vessel assignments.
-        Costs are currently single monetary quotes; do not interpret them as
-        validated standalone/incremental pairs or claim bundle-cost optimisation.
+        Proposal bundle deltas are floored by verified singleton costs before
+        pricing. This prevents relying on repositioning by another NEW award.
         """
         if self.bidding_policy not in ('cost', 'markup', 'learned'):
             raise ValueError('Unknown bidding_policy')
@@ -180,6 +245,9 @@ class Company1(TradingCompany):
         by_key = {trade_key(t): t for t in available}
         quotes = {}
         for trade in proposal.scheduled_trades:
+            if time.monotonic() >= deadline:
+                self.diagnostics['quote_deadline_abstentions'] += 1
+                break  # Never fall back to an unchecked bundle-dependent bid.
             key = trade_key(trade)
             if key not in by_key or key in quotes:
                 continue
@@ -243,12 +311,17 @@ class Company1(TradingCompany):
                     try:
                         if vessel.capacity(row['trade'].cargo_type) < row['trade'].amount:
                             continue
-                        quote = self.predict_cost(vessel, row['trade'])
+                        # Public rival vessels are sanitised copies, not live
+                        # schedulable vessels. Use only the team's public-location
+                        # standalone cost proxy; predict_cost() attempts schedule
+                        # insertion and cannot work on those copies. Hidden
+                        # commitments remain uncertain through participation q.
+                        quote = self._standalone_trade_cost(vessel, row['trade'])
                         if not self._valid_bid_cost(quote):
                             unknown = True
                             break
                         quotes.append(quote)
-                    except (ValueError, TypeError, KeyError, ArithmeticError):
+                    except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError):
                         unknown = True
                         break
                 if unknown:
