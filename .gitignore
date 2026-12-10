@@ -2,3 +2,9 @@
 __pycache__/
 results/
 tmp/
+
+# local test copies of the agent (used by evaluation/tournament_sim.py; not part of the submission)
+evaluation/candidates/
+
+# rebuilt by analysis/build_trade_table.py from the prelim results in .local-context (about 10 MB)
+analysis/prelim_trades.csv

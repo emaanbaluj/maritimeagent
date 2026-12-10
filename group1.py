@@ -1,15 +1,18 @@
 """Team agent: bidding plus the existing scheduling/cost code.
 
-Ownership boundary: our auction callbacks consume propose_schedules() and
-predict_cost(). propose_schedules() delegates to the pre-auction planner;
-predict_cost() is the incremental (marginal) quote from the cost-estimation
-methods (schedule_operating_cost / estimate_trade).
+Ownership boundary: inform() bids on the trades the pre-auction planner fits
+(propose_schedules()) and prices each one with the cost-estimation methods
+(_standalone_trade_cost and the route cost model).
 
 Bidding: every trade the scheduler can fit is bid at its verified cost, with no
 markup. Auctions are second-price, so the payment is set by the next-lowest bid:
-a markup cannot raise what we are paid, it only loses trades. A Bayesian
-opponent model that chose markups was tested in paired local games, gave no
-gain, and was removed (see git history).
+a markup cannot raise what we are paid, it only loses trades. (A Bayesian model
+that chose markups was tested, gave no gain, and was removed: see git history.)
+
+Opponent model (OpponentModel, bottom of file): learns from public auction
+results whether a reserve agent exists and what each rival is like. It values
+each offered trade (expected payment and win chance), so the pre-auction planner
+prefers the plan with the most expected profit. It never changes a bid.
 """
 import math
 import random
@@ -33,6 +36,8 @@ def trade_key(trade):
 
 class Company1(TradingCompany):
     bidding_soft_seconds = 45.0
+    opponent_learning = True    # learn rival beliefs from auction results (False: beliefs stay at their priors)
+    rank_by_value = True        # the pre-auction planner prefers plans with more expected profit (False: most trades)
 
     def __init__(self, fleet, name):
         super().__init__(fleet, name)
@@ -47,6 +52,8 @@ class Company1(TradingCompany):
             finalise_fraction=0.75 * planner_defaults.finalise_fraction))
         # PRE-AUCTION: independent search state; does not change live vessel schedules.
         self._pre_auction = PreAuctionPlanner()
+        self.model = OpponentModel(self, learning=self.opponent_learning)
+        self.belief_trace = self.model.trace    # one row per month (read by the local test harness)
 
     def pre_inform(self, trades, time):
         # Future-auction lookahead is not part of the bidding implementation.
@@ -146,8 +153,12 @@ class Company1(TradingCompany):
         self.diagnostics['duplicate_trades_skipped'] += len(trades) - len(available)
         if not available:
             return []
+        self._prepare_opponent_model(trades, available, deadline)
         # Team-owned call: the soft deadline cannot interrupt a slow scheduler.
         proposal = self.propose_schedules(available)
+        if self._pre_auction.trade_values:
+            self.diagnostics['value_ranked_months'] += 1
+            self.diagnostics['value_plan_changed'] += self._pre_auction.last_value_changed
         by_key = {trade_key(t): t for t in available}
         quotes = {}
         for trade in proposal.scheduled_trades:
@@ -164,14 +175,44 @@ class Company1(TradingCompany):
             quotes[key] = float(cost)
 
         bids = [Bid(amount=cost, trade=by_key[key]) for key, cost in quotes.items()]
+        # After the auction the model compares payments with our bids (reserve detection, stay-out learning).
+        self.model.our_bid = dict(quotes)
         self.diagnostics['bids'] += len(bids)
         return bids
+
+    def _prepare_opponent_model(self, trades, available, deadline):
+        """Before planning: the model's pre-auction step (sees every offered trade, for learning).
+
+        With rank_by_value, also hand the planner each trade's expected revenue and win chance,
+        so it prefers plans with more expected profit. Values assume the reserve agent bids 10,000,
+        so they are off once it is proved absent. Any error: the planner ranks by trade count as
+        before. Bids are our cost either way.
+        """
+        self._pre_auction.trade_values = None
+        try:
+            self.model.pre_auction(trades, deadline)
+        except Exception:
+            self.diagnostics['opponent_model_errors'] += 1
+            return
+        if self.rank_by_value and self.model.reserve != 'absent':
+            try:
+                budget = min(deadline, time.monotonic() + VALUE_SECONDS)
+                self._pre_auction.trade_values = self.model.trade_values(available, budget)
+            except Exception:
+                self.diagnostics['opponent_model_errors'] += 1
+                self._pre_auction.trade_values = None
 
     def receive(self, contracts, auction_ledger=None, *args, **kwargs):
         # Post-auction scheduling: schedule the contracts actually won around the existing commitments and
         # apply only verified schedules (see PostAuctionPlanner.receive).
         self._post_auction.receive(self, contracts)
         self.diagnostics['unscheduled_awards'] += len(self._post_auction.last_result.unscheduled)
+        # Opponent model: learn from this auction's public results (winner and payment per trade).
+        if auction_ledger is not None:
+            try:
+                self.model.post_auction(auction_ledger)
+            except Exception:
+                self.diagnostics['opponent_model_errors'] += 1
 
     # ------------------------------------------------------------------
     # Scheduling (pre-auction planner) and cost estimation (team-owned)
@@ -1292,18 +1333,41 @@ class PreAuctionPlanner:
         if self.settings.mode not in ("greedy", "multi_start", "annealing"):
             raise ValueError("Unknown pre-auction mode: " + str(self.settings.mode))
         self.last_result = None
+        # Set by Company1 before each search when ranking by value (rank_by_value):
+        # {trade key: (expected revenue, win chance, our cost estimate)}. None: rank by trade count.
+        self.trade_values = None
+        self.last_value_changed = False     # did value ranking pick a different plan than count ranking?
 
-    @staticmethod
-    def _rank(plan):
+    def _value(self, plan):
+        """Expected profit of a plan: per trade, expected revenue - win chance * its cost in this plan."""
+        total = 0.0
+        for trade in plan.assigned:
+            revenue, win, _ = self.trade_values.get(trade_key(trade), (0.0, 0.0, 0.0))
+            total += revenue - win * plan.marginal_costs.get(trade, 0.0)
+        return total
+
+    def _rank(self, plan):
+        if self.trade_values:
+            return (self._value(plan), plan.count, -plan.total_cost)
         return (plan.count, -plan.total_cost)
 
-    @staticmethod
-    def _energy(plan, count, missing_penalty):
+    def _energy(self, plan, count, missing_penalty):
+        if self.trade_values:
+            return -self._value(plan)
         return missing_penalty * (count - plan.count) + plan.total_cost
+
+    def _expected_profit(self, trade):
+        revenue, win, cost = self.trade_values.get(trade_key(trade), (0.0, 0.0, 0.0))
+        return revenue - win * cost
 
     def _orderings(self, trades, rng):
         """Include the original greedy run, useful deadline heuristics, then random starts."""
-        starts = [("input order", list(trades))]
+        starts = []
+        if self.trade_values:
+            # Most expected profit first, and tried first: with many trades the budget can run out during the
+            # first ordering, so that ordering decides the plan. These trades get first claim on vessel space.
+            starts.append(("value first", sorted(trades, key=lambda t: -self._expected_profit(t))))
+        starts.append(("input order", list(trades)))
         starts.append(("pickup deadline", sorted(
             trades, key=lambda t: math.inf if _window(t)[1] is None else _window(t)[1])))
         starts.append(("earliest pickup", sorted(
@@ -1413,7 +1477,8 @@ class PreAuctionPlanner:
             # Missing a feasible trade is strongly penalised. This penalty is
             # for exploration only; final selection remains lexicographic.
             penalty = max(10_000.0, 2.0 * abs(best.total_cost) + 1.0)
-            temperature = max(1.0, abs(best.total_cost) * 0.1)
+            scale = abs(self._value(best)) if self.trade_values else abs(best.total_cost)
+            temperature = max(1.0, scale * 0.1)
             for step in range(self.settings.local_steps):
                 if search.exhausted():
                     break
@@ -1442,6 +1507,12 @@ class PreAuctionPlanner:
         if proposed is None:
             logger.warning("pre-auction: no verified search plan; using MABLE-only append fallback")
             proposed = self._fallback(unique, states, context)
+        if self.trade_values and chosen is not None:
+            by_count = max(plans, key=lambda plan: (plan.count, -plan.total_cost))
+            self.last_value_changed = ({trade_key(t) for t in chosen.assigned}
+                                       != {trade_key(t) for t in by_count.assigned})
+        else:
+            self.last_value_changed = False
         runtime = perf_counter() - started
         self.last_result = PreAuctionResult(self.settings.mode, len(unique),
                                             len(proposed.scheduled_trades),
@@ -1452,3 +1523,361 @@ class PreAuctionPlanner:
                     f"({self.last_result.label}, {len(plans)} plans, "
                     f"{context.evaluations} evaluations, {runtime:.2f}s)")
         return proposed
+
+
+# ======================================================================================================
+# OPPONENT MODEL (archetypes; design: docs/opponent_model_spec.md)
+#
+# Bayesian beliefs about the competition, learned only from public auction results (winner and payment
+# per trade): whether a reserve agent exists (one state for the game), and for each rival its bid
+# multiplier k (Aggressive / Rational / Conservative), whether it is reckless (bids on trades its ships
+# cannot serve) and how often it stays out of trades it could serve. From these it values each offered
+# trade (expected payment and win chance) for the pre-auction planner (Company1.rank_by_value), which
+# prefers the plan with the most expected profit. It never changes a bid: with the reserve agent present
+# (confirmed for the final tournament) a sole bidder is paid 10,000 whatever it bids, so bidding our cost
+# loses nothing when we are alone and keeps every trade where a rival bids above our cost.
+# Company1 calls it from inform (pre_auction, trade_values; inform records our_bid) and receive
+# (post_auction).
+# ======================================================================================================
+
+K_VALUES = (0.8, 1.0, 1.4)       # Aggressive, Rational, Conservative
+SIGMA = 0.25                     # log-normal noise on rival bids
+EPS = 0.01                       # robustness mix: L = (1 - EPS) * L + EPS
+TEMPER = 0.5                     # multiply every log-likelihood by this
+LAMBDA = 0.9                     # forgetting factor per month
+RESERVE_PRICE = 10_000           # reserve agent's bid
+PAY_TOL = 0.01                   # tolerance when comparing payments
+PRIOR_RECKLESS = 0.2             # prior P(rival is reckless)
+P_BID_RECK = 0.3                 # P(reckless rival bids on a trade it can't serve)
+P_WIN_RECK = 0.15                # P(reckless rival wins such a trade)
+P_BID_NORMAL = 0.02              # P(normal rival bids on a trade we think it can't serve)
+P_WIN_NORMAL = 0.02              # P(normal rival wins such a trade)
+Q_PRIOR = 0.3                    # q = P(a capable rival does not bid): start of each learned rate (_q);
+                                 # k learning uses this fixed value
+M_UNKNOWN = 500                  # what bidding our cost earns when only incapable rivals bid
+VALUE_SAMPLES = 100              # simulated auctions per trade when valuing trades for the planner
+VALUE_SECONDS = 5.0              # time budget for valuing a month's trades (the rest get no value)
+STAY_PRIOR_WEIGHT = 4.0          # learned stay-out rate starts at Q_PRIOR, worth this many observed trades
+
+K_PRIOR = math.log(1 / len(K_VALUES))
+RECKLESS_PRIOR = math.log(PRIOR_RECKLESS / (1 - PRIOR_RECKLESS))
+
+
+def _phi(z):
+    """Standard normal CDF."""
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def _softmax(scores):
+    top = max(scores)
+    weights = [math.exp(s - top) for s in scores]
+    total = sum(weights)
+    return [w / total for w in weights]
+
+
+def _sigmoid(x):
+    return 1 / (1 + math.exp(-max(-50.0, min(50.0, x))))
+
+
+class OpponentModel:
+    def __init__(self, agent, learning=True):     # False: k, reckless and stay-out stay at their priors
+        self.agent = agent                  # our Company1: name, headquarters, _standalone_trade_cost
+        self.learning = learning
+
+        # Beliefs (a new agent is created each game, so these reset every game)
+        self.reserve = 'unknown'            # 'unknown' | 'present' | 'absent'
+        self.k_score = {}                   # rival name -> [log-score for each k in K_VALUES]
+        self.reckless = {}                  # rival name -> log-odds of being reckless
+        self.stay = {}                      # rival name -> [times stayed out, chances] (trade values only)
+        self.value_rng = random.Random(1)   # fixed seed: same draws in paired test games
+
+        # This month's data: filled before the auction, read after it
+        self.rivals = []                    # rival names
+        self.offered = []                   # every trade offered this month
+        self.capable = {}                   # (rival name, trade key) -> True/False
+        self.potential = {}                 # trade key -> [names of rivals that could serve it]
+        self.rival_cost = {}                # (rival name, trade key) -> cheapest cost, or None
+        self.our_bid = {}                   # trade key -> what we bid (set by Company1.inform)
+        self.month = Counter()              # this month's counters, for the trace
+
+        self.trace = []                     # one dict per month, for the report
+
+    def _ensure_rival(self, name):
+        """Give a rival its prior beliefs the first time we see it."""
+        if name not in self.k_score:
+            self.k_score[name] = [K_PRIOR] * len(K_VALUES)
+            self.reckless[name] = RECKLESS_PRIOR
+            self.stay[name] = [Q_PRIOR * STAY_PRIOR_WEIGHT, STAY_PRIOR_WEIGHT]
+
+    def _q(self, name):
+        """Learned chance that this rival stays out of a trade it could serve."""
+        stayed, chances = self.stay[name]
+        return stayed / chances
+
+    # ---- before the auction ----
+
+    def pre_auction(self, trades, deadline):
+        """For every offered trade: which rivals could serve it, and their cheapest standalone cost.
+
+        Trades reached after the deadline get no data: they get no trade value and the learning
+        step skips them.
+        """
+        started = time.monotonic()
+        self.offered = list(trades)
+        self.capable, self.potential, self.rival_cost, self.our_bid = {}, {}, {}, {}
+        self.month = Counter()
+        companies = [c for c in self.agent.headquarters.get_companies() if c.name != self.agent.name]
+        self.rivals = [c.name for c in companies]
+        for name in self.rivals:
+            self._ensure_rival(name)
+
+        distances = {}                      # (start port, pickup port) -> distance, shared by all vessels
+        for trade in trades:
+            if time.monotonic() >= deadline:
+                break
+            key = trade_key(trade)
+            self.potential[key] = []
+            for company in companies:
+                capable, cheapest = False, None
+                for vessel in company.fleet:
+                    if not self._is_feasible(vessel, trade, distances):
+                        continue
+                    capable = True
+                    try:
+                        cost = self.agent._standalone_trade_cost(vessel, trade)
+                    except Exception:
+                        cost = None
+                    if cost is not None and math.isfinite(cost) and cost > 0:
+                        cheapest = cost if cheapest is None else min(cheapest, cost)
+                self.capable[(company.name, key)] = capable
+                self.rival_cost[(company.name, key)] = cheapest
+                if capable:
+                    self.potential[key].append(company.name)
+        self.month['pre_auction_ms'] = int(1000 * (time.monotonic() - started))
+
+    def _is_feasible(self, vessel, trade, distances):
+        """Can this vessel carry the trade and reach the pickup before the latest pickup time?"""
+        try:
+            if vessel.capacity(trade.cargo_type) < trade.amount:
+                return False                                    # too small
+            hq = self.agent.headquarters
+            start = self.agent._vessel_ready_location(vessel)  # port now, or destination if at sea
+            route = (getattr(start, 'name', str(start)), trade.origin_port.name)
+            if route not in distances:
+                distances[route] = hq.get_network_distance(start, trade.origin_port)
+            distance = distances[route]
+            if distance is None or not math.isfinite(distance):
+                return True                                     # unknown: assume it can (counts as competition)
+            return hq.current_time + vessel.get_travel_time(distance) <= trade.latest_pickup
+        except Exception:
+            return True                                         # unsure: assume it can
+
+    def _p_no_other_bid(self, key):
+        """Chance that no rival we think can't serve this trade bids on it anyway."""
+        capable_names = set(self.potential[key])
+        p = 1.0
+        for name in self.rivals:
+            if name not in capable_names:
+                r = _sigmoid(self.reckless[name])
+                p *= 1 - (r * P_BID_RECK + (1 - r) * P_BID_NORMAL)
+        return p
+
+    # ---- trade values for the planner (Company1.rank_by_value; assumes the reserve) ----
+
+    def trade_values(self, trades, deadline):
+        """{trade key: (expected revenue, win chance, our cost estimate)} for the pre-auction planner.
+
+        Our cost estimate is the cheapest standalone cost over our vessels that can reach the
+        pickup in time. Trades we can't value (no data, no vessel, out of time) are left out.
+        """
+        started = time.monotonic()
+        values, distances = {}, {}
+        for trade in trades:
+            if time.monotonic() >= deadline:
+                break
+            key = trade_key(trade)
+            if key not in self.potential:
+                continue
+            cost = None
+            for vessel in self.agent.fleet:
+                if not self._is_feasible(vessel, trade, distances):
+                    continue
+                try:
+                    c = self.agent._standalone_trade_cost(vessel, trade)
+                except Exception:
+                    c = None
+                if c is not None and math.isfinite(c) and c > 0:
+                    cost = c if cost is None else min(cost, c)
+            if cost is None:
+                continue
+            revenue, win = self._trade_value(key, cost, self.value_rng)
+            values[key] = (revenue, win, cost)
+        self.month['value_ms'] = int(1000 * (time.monotonic() - started))
+        self.month['valued_trades'] = len(values)
+        return values
+
+    def _trade_value(self, key, cost, rng):
+        """Imagine the auction VALUE_SAMPLES times with us bidding our cost and the reserve at 10,000.
+
+        Returns the average revenue and how often we win. Each capable rival stays out with its
+        learned rate (_q); else it bids k * its cost * noise, with k drawn from its archetype
+        probabilities. With a reserve, a sole bidder is paid 10,000, and the reserve caps any
+        payment at 10,000.
+        """
+        if cost >= RESERVE_PRICE:
+            return 0.0, 0.0                                     # the reserve's 10,000 undercuts us
+        capable = []
+        for name in self.potential[key]:
+            rival_cost = self.rival_cost.get((name, key))
+            p = _softmax(self.k_score[name])
+            # unknown rival cost: assume it is like ours; cumulative k probabilities for a quick draw
+            capable.append((cost if rival_cost is None else rival_cost, self._q(name), p[0], p[0] + p[1]))
+        p_no_other_bid = self._p_no_other_bid(key)
+
+        revenue = wins = 0.0
+        for _ in range(VALUE_SAMPLES):
+            lowest = math.inf                                   # lowest bid among capable rivals
+            for rival_cost, q, below_rational, below_conservative in capable:
+                if rng.random() < q:
+                    continue                                    # stays out (learned rate)
+                u = rng.random()
+                k = K_VALUES[0] if u < below_rational else K_VALUES[1] if u < below_conservative else K_VALUES[2]
+                lowest = min(lowest, k * rival_cost * math.exp(SIGMA * rng.gauss(0, 1)))
+            if lowest < math.inf:
+                if lowest > cost:                               # we win, paid their bid (at most 10,000)
+                    wins += 1
+                    revenue += min(lowest, RESERVE_PRICE)
+            elif rng.random() < p_no_other_bid:                 # nobody else bids: paid the reserve's 10,000
+                wins += 1
+                revenue += RESERVE_PRICE
+            else:                                               # only rivals we think can't serve it bid
+                wins += 1
+                revenue += cost + M_UNKNOWN
+        return revenue / VALUE_SAMPLES, wins / VALUE_SAMPLES
+
+    # ---- after the auction ----
+
+    def post_auction(self, ledger):
+        """Read the results, update the reserve state, then (if learning is on) each rival's beliefs."""
+        outcome = {}                                            # trade key -> (winner name, payment)
+        for company, contracts in ledger.items():
+            name = getattr(company, 'name', company)
+            for contract in contracts:
+                outcome[trade_key(contract.trade)] = (name, contract.payment)
+        self._update_reserve(outcome)
+        if self.learning:
+            self._forget()
+            self._learn(outcome)
+            if self.reserve != 'absent':
+                self._learn_stay_out(outcome)
+        self._record(outcome)
+        self.offered = []                                       # never reuse a month's trades
+
+    def _update_reserve(self, outcome):
+        """Trades nobody won are missing from outcome."""
+        saw_10000 = False
+        for trade in self.offered:
+            key = trade_key(trade)
+            if key not in outcome:
+                self.reserve = 'absent'                         # nobody won it: a reserve would have
+                continue
+            winner, payment = outcome[key]
+            if (winner == self.agent.name and payment < RESERVE_PRICE - PAY_TOL
+                    and abs(payment - self.our_bid.get(key, -1)) <= PAY_TOL
+                    and self.potential.get(key) == []):
+                # Paid exactly our own bid: nobody bid against us, not even a reserve. Trusted only when
+                # no rival could serve the trade, because a rival bidding exactly our amount (same cost
+                # code, same ship position) gives the same payment. Seen with clones of our agent.
+                self.reserve = 'absent'
+            elif abs(payment - RESERVE_PRICE) <= PAY_TOL:
+                saw_10000 = True
+        if saw_10000 and self.reserve != 'absent':
+            self.reserve = 'present'                            # evidence only: proof of absence always wins
+
+    def _forget(self):
+        """Pull every belief a little back towards the prior (rivals can change)."""
+        for name in self.k_score:
+            self.k_score[name] = [LAMBDA * (s - K_PRIOR) + K_PRIOR for s in self.k_score[name]]
+            self.reckless[name] = LAMBDA * (self.reckless[name] - RECKLESS_PRIOR) + RECKLESS_PRIOR
+            prior = (Q_PRIOR * STAY_PRIOR_WEIGHT, STAY_PRIOR_WEIGHT)
+            self.stay[name] = [p + LAMBDA * (v - p) for v, p in zip(self.stay[name], prior)]
+
+    def _learn_stay_out(self, outcome):
+        """Count how often each capable rival stays out (needs the reserve; feeds the trade values only).
+
+        Paid 10,000 (or more): nobody bid below the reserve, so every capable rival except the
+        winner stayed out. Paid less: someone else bid exactly that. If it was us, skip the trade;
+        otherwise we can't see who it was, so each capable rival gets its share of the blame from
+        its current odds of bidding (expected counts).
+        """
+        q = {name: self._q(name) for name in self.stay}        # this month's rates, before updating
+        for trade in self.offered:
+            key = trade_key(trade)
+            if key not in self.potential or key not in outcome:
+                continue
+            winner, payment = outcome[key]
+            others = [name for name in self.potential[key] if name != winner]
+            if not others:
+                continue
+            if payment >= RESERVE_PRICE - PAY_TOL:
+                for name in others:
+                    self.stay[name][0] += 1
+                    self.stay[name][1] += 1
+                continue
+            if winner != self.agent.name and abs(payment - self.our_bid.get(key, -1)) <= PAY_TOL:
+                continue                                        # we set the price: little news about the others
+            p_all_out = 1.0
+            for name in others:
+                p_all_out *= q[name]
+            if p_all_out >= 1.0:
+                continue
+            for name in others:
+                p_bid = min(1.0, (1 - q[name]) / (1 - p_all_out))  # P(it bid | at least one of them did)
+                self.stay[name][0] += 1 - p_bid
+                self.stay[name][1] += 1
+
+    def _learn(self, outcome):
+        for trade in self.offered:
+            key = trade_key(trade)
+            if key not in self.potential:
+                continue                                        # pre_auction ran out of time before it
+            winner, payment = outcome.get(key, (None, None))
+            for name in self.rivals:
+                if self.capable.get((name, key)):
+                    rival_cost = self.rival_cost.get((name, key))
+                    if (winner is None or rival_cost is None or not payment or payment < 0
+                            or payment >= RESERVE_PRICE - PAY_TOL):
+                        continue                                # says nothing about k
+                    ratio = math.log(payment / rival_cost)
+                    for i, k in enumerate(K_VALUES):
+                        z = (ratio - math.log(k)) / SIGMA
+                        if name == winner:
+                            likelihood = _phi(z)                               # Case A: its bid <= payment
+                        else:
+                            likelihood = Q_PRIOR + (1 - Q_PRIOR) * (1 - _phi(z))  # Case B: bid >= payment, or none
+                        likelihood = (1 - EPS) * likelihood + EPS
+                        self.k_score[name][i] += TEMPER * math.log(likelihood)
+                elif name == winner:                            # won a trade it couldn't serve
+                    self.reckless[name] += TEMPER * math.log(P_WIN_RECK / P_WIN_NORMAL)
+                elif winner is None:                            # it did not bid
+                    self.reckless[name] += TEMPER * math.log((1 - P_BID_RECK) / (1 - P_BID_NORMAL))
+                else:                                           # it did not win
+                    self.reckless[name] += TEMPER * math.log((1 - P_WIN_RECK) / (1 - P_WIN_NORMAL))
+
+    def _record(self, outcome):
+        """One row per month for the report: reserve state, payments, timings, each rival's beliefs."""
+        self.trace.append({
+            'month': len(self.trace) + 1,
+            'reserve': self.reserve,
+            'trades': len(self.offered),
+            'unsold': sum(1 for t in self.offered if trade_key(t) not in outcome),
+            'paid_10000': sum(1 for _, p in outcome.values() if abs(p - RESERVE_PRICE) <= PAY_TOL),
+            'trades_without_data': len(self.offered) - len(self.potential),
+            'pre_auction_ms': self.month['pre_auction_ms'],
+            'value_ms': self.month['value_ms'],
+            'valued_trades': self.month['valued_trades'],
+            'rivals': {name: {'k': [round(p, 3) for p in _softmax(self.k_score[name])],
+                              'reckless': round(_sigmoid(self.reckless[name]), 3),
+                              'q': round(self._q(name), 3)}
+                       for name in self.rivals},
+        })
