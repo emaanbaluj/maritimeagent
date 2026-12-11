@@ -47,6 +47,9 @@ CANDIDATES = {
     'value': CANDIDATE_DIR / 'group1_value.py',                  # group1, planner ranks plans by expected profit
     'value_first': CANDIDATE_DIR / 'group1_value_first.py',      # value, with the value-first ordering tried first
     'value_tradelog': CANDIDATE_DIR / 'group1_value_tradelog.py',  # value + the per-trade log (analysis only)
+    # Final agent and its ablations, each with a full per-trade log (eval_base.py)
+    **{f'eval_{name}': CANDIDATE_DIR / f'eval_{name}.py' for name in (
+        'full', 'nolearn', 'nostay', 'plancost', 'expcost', 'greedy', 'multistart')},
 }
 RESOURCE_FILES = ['precomputed_routes.pickle', 'routing_graph_world_mask.pkl',
                   'time_transition_distribution.csv', 'port_cargo_weight_distribution.csv',
@@ -191,6 +194,20 @@ def timed(cls, timings, name):
     return type(name, (cls,), {method: wrap(method) for method in ('pre_inform', 'inform', 'receive')})
 
 
+RIVAL_BIDS = {}   # repr(trade key) -> {company name: bid}; harness only, no agent can see it
+
+
+def bid_logged(cls, company):
+    """Same agent, but its bids are noted for the analysis."""
+    def inform(self, trades, *args, **kwargs):
+        from group1 import trade_key
+        bids = cls.inform(self, trades, *args, **kwargs)
+        for bid in bids or []:
+            RIVAL_BIDS.setdefault(repr(trade_key(bid.trade)), {})[company] = bid.amount
+        return bids
+    return type(cls.__name__, (cls,), {'inform': inform})
+
+
 def play_game(args):
     """Run one game in this process and write result.json into args.game_dir."""
     import random
@@ -250,7 +267,8 @@ def play_game(args):
             cls = field_agents.cost_plus_agent(1.4, shortest_first=True)
         else:
             cls = field_agents.cost_plus_agent(kind)
-        add(renamed(cls, f'{name}Agent') if unique else cls, name)
+        cls = renamed(cls, f'{name}Agent') if unique else cls
+        add(bid_logged(cls, name) if args.candidate.startswith('eval_') else cls, name)
 
     info = {'scenario': args.scenario, 'seed': args.seed, 'trades': args.trades, 'candidate': args.candidate,
             'field': args.field}
@@ -267,6 +285,11 @@ def play_game(args):
         extras['candidate_diagnostics'] = dict(getattr(agent, 'diagnostics', {}))
         if hasattr(agent, 'belief_trace'):
             extras['belief_trace'] = agent.belief_trace
+        if hasattr(agent, 'trade_log'):
+            for month in agent.trade_log:
+                for row in month['trades']:
+                    row['rival_bids'] = {n: round(b, 1) for n, b in RIVAL_BIDS.get(row.pop('key'), {}).items()}
+            (game_dir / 'trades.json').write_text(json.dumps(agent.trade_log))
     result = dict(info, **extras, wall_seconds=round(wall, 1), companies=summarise_metrics(metrics_file),
                   candidate_call_seconds={name: {'calls': len(v), 'max': round(max(v), 2),
                                                  'total': round(sum(v), 1)}

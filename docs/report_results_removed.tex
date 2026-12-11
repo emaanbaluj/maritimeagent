@@ -1,0 +1,102 @@
+% Evaluation section removed from report_draft.tex on 10 Dec 2026 (results not yet formalised).
+% Paste back in place of the placeholder Evaluation section when ready.
+\section{Evaluation}\label{sec:eval}
+\subsection{Setup}
+We ran full \mable{}~0.0.13 games with a script that places our agent among rivals. The main field has 23 companies, as in the preliminary round: the reserve, four copies of our integration-branch agent and two more with markups of 25\% and 50\%, three copies of our preliminary agent, a reckless bidder that bids on every trade, ten cost-plus agents with markups from 0\% to 100\%, and a short-trips-first agent. Most rivals are therefore competent and some are close copies of our own code. We also ran this field without the reckless bidder and without the reserve, and a 9-company field like the preliminary round. Every comparison uses the same ten fleet scenarios from the preliminary round (for example, one company owning the only large vessels), seeds 1 to 3 and 20, 50 or 140 trades per auction, so games are paired. One configuration crashed inside \mable{} for every agent and is excluded.
+
+We report three metrics: income (payments minus fuel and penalties), rank within the game, and score, the preliminary marking rule that gives the best company 100 and the mean company 65. Incomes are often negative for every company, because idle vessels burn fuel; rank and score compare companies within a game.
+
+\subsection{Overall result}
+Table~\ref{tab:main} and Figure~\ref{fig:rank} compare three versions of our agent in the 23-company field: the preliminary-round agent, the integration agent (cost bids, plans ranked by number of trades) and the final agent. \todo{Two or three sentences on the result once the 270 games finish.}
+
+\begin{table}[t]
+\centering\small
+\caption{Three versions of our agent in the 23-company field: 90 paired games each (10 scenarios, 3 seeds, 20/50/140 trades). Lower rank is better; score uses the preliminary marking rule.}\label{tab:main}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Agent & Rank & Score & Income/game & Won/game\\
+\midrule
+Preliminary & \todo{} & \todo{} & \todo{} & \todo{}\\
+Integration & \todo{} & \todo{} & \todo{} & \todo{}\\
+Final & \todo{} & \todo{} & \todo{} & \todo{}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.6cm,
+  symbolic x coords={20,50,140}, xtick=data,
+  xlabel={Trades per auction}, ylabel={Mean rank (of 23)},
+  ymin=1, ymax=20, ytick={1,5,10,15,20},
+  ymajorgrids, grid style={gray!25, line width=0.3pt},
+  axis line style={gray!60}, tick style={gray!60},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize, draw=none, fill=none, at={(0.5,1.02)}, anchor=south, legend columns=3},
+  every axis plot/.append style={line width=1pt, mark size=2.6pt},
+]
+% coordinates generated from results/sim-final-3way (threeway_stats.py)
+\addplot[color=series1, mark=*] coordinates {(20,3.40)};
+\addlegendentry{Final}
+\addplot[color=series2, mark=square*] coordinates {(20,3.50)};
+\addlegendentry{Integration}
+\addplot[color=series3, mark=triangle*] coordinates {(20,18.05)};
+\addlegendentry{Preliminary}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean rank of each version in the 23-company field by number of trades per auction (30 games per point). Lower is better. \todo{50 and 140 trades still running.}}\label{fig:rank}
+\end{figure}
+
+\subsection{Bidding rule}
+Table~\ref{tab:markup} compares bidding rules in the 9-company field. Bidding cost moved the agent from 5.7th to 2.1st of 9. The preliminary agent won almost three times as many trades but earned the least, since many were won below cost. A fixed safety factor won fewer trades and earned 2{,}100 less per game; a learned markup changed little. Both results match the second-price argument in Section~\ref{sec:bid}.
+
+\begin{table}[t]
+\centering\small
+\caption{Bidding rules in the 9-company field (19 paired games, 20 and 40 trades per auction).}\label{tab:markup}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bidding rule & Rank & Income/game & Won/game\\
+\midrule
+Preliminary agent & 5.68 & $-19{,}479$ & 55.2\\
+Cost (Eq.~\ref{eq:bid}) & 2.11 & $-14{,}274$ & 19.3\\
+Cost $\times$ safety factor & 2.11 & $-16{,}386$ & 12.3\\
+Cost + learned markup & 2.16 & $-14{,}533$ & 18.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Choosing trades by expected profit}
+Table~\ref{tab:value} isolates the opponent model's effect: all three planners bid cost and differ only in which plan they keep. Ranking by expected profit improved the mean rank in four of five fields and never lowered income by much outside one outlier game. The largest gain came in the 23-company field without the reckless bidder, where the final agent's mean rank went from 4.65 to 2.57. Most rivals there are copies of our own design, and with many trades they spend their planning budget on the trades at the top of the input order. Trades lower down are often left to us. At 140 trades the final agent won 233 trades per game, 208 of them as the only bidder, against 49 and 13 for the count-ranked planner. With the reckless bidder present, few trades are uncontested and the gain is smaller.
+
+\begin{table}[t]
+\centering\small
+\caption{Planner ranking rule across fields (paired games). Rank: count-ranked / value-ranked / final (value-first ordering). Income: change per game against count-ranked.}\label{tab:value}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Companies (games) & \multicolumn{2}{c}{Mean rank} & \multicolumn{2}{c}{$\Delta$ income/game}\\
+ & count & value / final & value & final\\
+\midrule
+23 (90) & 2.49 & 2.16 / 2.13 & $+0.9$k & $-2.0$k$^\dagger$\\
+23, no reckless (88) & 4.65 & 3.75 / 2.57 & $+9.1$k & $+616$k\\
+23, no reserve (59) & 2.17 & 1.95 / 1.97 & $+0.6$k & $+0.8$k\\
+9 (60) & 1.80 & 1.83 / 1.82 & $+0.9$k & $+0.5$k\\
+8, no reckless (60) & 1.72 & 1.72 / 1.63 & $+25.3$k & $+56.2$k\\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^\dagger$ $+11.6$k without one game lost to a fuel overrun (Section~\ref{sec:fail}).}
+\end{tabular}
+\end{table}
+
+\subsection{Going high}
+In all 60 paired games of the 23-company field, the go-high variants matched cost bidding exactly: with the reserve present they never bid high. In a field with neither reserve nor reckless bidder they earned 137k more per game (6 games). Since the final tournament has a reserve, we removed the rule.
+
+\subsection{Failure analysis}\label{sec:fail}
+\runin{Fuel overrun.} In one 140-trade game of the 23-company field, the final agent's income was 1.2 million below the integration agent's. The post-auction planner prefers a complete plan to a partial one, and the complete plan replaced a sailing vessel's schedule; \mable{} then re-billed the whole leg at high speed. The same rule exists in every version, but only the final agent, which wins more trades, triggered it. Ranking plans by income would avoid it.
+
+\runin{Income without score.} In the 8-company field without the reckless bidder, the final agent earned 56k more per game but scored 91.0 against 92.2. The trades it skipped went to the copy of our preliminary agent, whose income rose further. Score depends on rivals, not only on us.
+
+\runin{Reserve counted as a rival.} The model treats the reserve as a rival. It learns that the reserve wins trades it cannot carry, so it expects stray bids where there are none, and values a typical trade about 20\% too low. The error is similar across trades, so the ranking changes little.
+

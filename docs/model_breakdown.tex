@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ---- a small algorithm environment (no extra packages needed) ----
+\newcounter{algo}
+\newenvironment{algo}[1]{%
+  \refstepcounter{algo}\par\medskip\noindent
+  \rule{\linewidth}{0.8pt}\\[-2pt]
+  \noindent\textbf{Algorithm \thealgo}\quad #1\\[-6pt]
+  \rule{\linewidth}{0.4pt}
+  \begin{enumerate}[label={\scriptsize\arabic*}, leftmargin=2.2em, itemsep=1pt, parsep=0pt, topsep=2pt]\small}
+ {\end{enumerate}\vspace{-4pt}\noindent\rule{\linewidth}{0.8pt}\par\medskip}
+\newcommand{\I}{\hspace*{1.4em}}
+\newcommand{\KW}[1]{\textbf{#1}}
+\newcommand{\CM}[1]{\hfill{\color{gray}\footnotesize$\triangleright$ #1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Rres}{\bar{R}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Group 1 agent: mathematical and algorithmic breakdown}
+\author{Group 1}
+\date{10 December 2026 \quad (matches \texttt{group1.py} as of this date)}
+
+\begin{document}
+\maketitle
+
+\noindent Every month the agent runs the same six steps. Sections~\ref{sec:pre}--\ref{sec:learn} follow them in order.
+
+\begin{algo}{One month (\code{Company1.inform}, then \code{Company1.receive})}\label{alg:month}
+  \item \KW{input} offered trades $\T$ \CM{Section~\ref{sec:pre}}
+  \item \I for every trade $t$ and rival $r$: capability $\kappa_{r,t}$ and cost estimate $\hat c_{r,t}$
+  \item \KW{if} reserve $\neq$ absent \KW{then} value every trade: $(\Rres_t, w_t, c_t)$ \CM{Section~\ref{sec:value}}
+  \item choose plan $P^\star$ with the most expected profit \CM{Section~\ref{sec:plan}}
+  \item \KW{for} each trade $t \in P^\star$: bid $b_t$ = our cost; record $b_t$ \CM{Section~\ref{sec:bid}}
+  \item \KW{after the auction:} schedule the trades won \CM{Section~\ref{sec:post}}
+  \item update beliefs: reserve, archetypes, reckless, stay-out rates \CM{Section~\ref{sec:learn}}
+\end{algo}
+
+\paragraph{Notation.}
+$\T$: trades offered this month. $\R$: rival companies (every company except us). $R = 10{,}000$: the reserve agent's bid.
+For a trade $t$ and a company's vessel $v$: $C^{\mathrm{sa}}_{v,t}$ is the \emph{standalone} cost (Section~\ref{sec:cost}).
+$\Phi$: standard normal CDF. $\sigma(x) = 1/(1+e^{-x})$. $\operatorname{softmax}(s)_i = e^{s_i}/\sum_j e^{s_j}$.
+All constants are listed in Table~\ref{tab:constants}.
+
+% =====================================================================
+\section{Auction rule and why we bid our cost}\label{sec:auction}
+
+MABLE runs a reverse second-price auction for each trade: the lowest bid wins and is paid the second-lowest bid.
+The reserve agent (Company0, confirmed present in the final tournament) bids $R$ on every trade. If our cost is $c$ and the
+lowest bid of everyone else (reserve included) is $m \le R$, bidding $b$ earns
+\[
+u(b) = (m - c)\,\ind[b < m].
+\]
+
+\paragraph{Proposition (bidding cost is weakly dominant).} For every $m$, $u(c) \ge u(b)$.
+
+\emph{Proof.} If $m > c$: bidding $c$ wins and earns $m - c > 0$; any $b \ge m$ loses this. If $m \le c$: bidding $c$ does not win
+and earns $0$; any $b < m$ wins and earns $m - c \le 0$. \hfill$\square$
+
+\paragraph{Consequence.} When nobody else bids, $m = R$, so we are paid $10{,}000$ \emph{whatever} we bid below it. Bidding high
+cannot raise that payment; it only loses trades where a rival bids between our cost and our bid. The agent therefore always
+bids its cost, and the opponent model is used only to decide \emph{which} trades to bid on.
+
+% =====================================================================
+\section{Cost model}\label{sec:cost}
+
+\paragraph{Standalone cost.} Vessel $v$ starts at its ready location $\ell_v$ (its port, or its destination if at sea) at time
+$\tau_0$ = now. With $d(\cdot,\cdot)$ the network distance, $T_v(d)$ the travel time at the vessel's speed, $f^{\mathrm{bal}}$,
+$f^{\mathrm{lad}}$, $f^{\mathrm{idle}}$, $f^{\mathrm{load}}$, $f^{\mathrm{unl}}$ MABLE's fuel functions and $\pi_v(\cdot)$ the fuel price:
+\[
+C^{\mathrm{sa}}_{v,t} = \pi_v\!\Big(
+  f^{\mathrm{bal}}\big(T_v(d(\ell_v, o_t))\big)
++ f^{\mathrm{idle}}(w^{\mathrm{pu}})
++ f^{\mathrm{load}}(h_t)
++ f^{\mathrm{lad}}\big(T_v(d(o_t, d_t))\big)
++ f^{\mathrm{idle}}(w^{\mathrm{do}})
++ f^{\mathrm{unl}}(h_t)\Big),
+\]
+where $o_t, d_t$ are the origin and destination, $h_t$ the cargo-handling time, and $w^{\mathrm{pu}}, w^{\mathrm{do}}$ the waits
+until the earliest pickup and drop-off times.
+
+\paragraph{Route cost.} For a vessel state and an ordered task list, \code{simulate\_route} walks the tasks with the earliest
+start everywhere and returns $(\mathrm{cost}, \mathrm{end})$: travel fuel, waiting at idle rate $\iota_v$ (cost per hour idle),
+and handling fuel. It returns \emph{infeasible} if a latest time window, cargo type, capacity or empty-hold check fails.
+
+\paragraph{Incremental cost.} Inserting trade $t$ into route $\rho$ to give $\rho'$:
+\[
+\Delta(\rho \to \rho') = \mathrm{cost}(\rho') - \mathrm{cost}(\rho) - \iota_v\,\big(\mathrm{end}(\rho') - \mathrm{end}(\rho)\big) + s_v\,\ind[\text{first change to } v],
+\]
+The $\iota_v$ term removes idle fuel the vessel would have burned anyway in the extra time. $s_v$ is the re-issue surcharge: MABLE
+re-sails a sailing vessel's current leg from its origin in the remaining time when its schedule is replaced, so
+\[
+s_v = c^{\mathrm{travel}}\!\big(d, \text{arr} - \text{now}\big) + \pi_v f^{\mathrm{idle}}(\text{now} - \text{dep}) - c^{\mathrm{travel}}\!\big(d, \text{arr} - \text{dep}\big),
+\]
+where $c^{\mathrm{travel}}(d, \Delta\tau)$ is the fuel cost of covering distance $d$ in time $\Delta\tau$.
+
+% =====================================================================
+\section{Before the auction: who could carry each trade}\label{sec:pre}
+
+For each rival $r$ and trade $t$, using public fleet information:
+\begin{align*}
+\text{feasible}(v,t) &= \big[\mathrm{cap}_v(\text{cargo}_t) \ge \text{amount}_t\big] \wedge \big[\tau_0 + T_v(d(\ell_v, o_t)) \le \text{latest pickup}_t\big],\\
+\kappa_{r,t} &= \ind\big[\exists\, v \in \text{fleet}_r:\ \text{feasible}(v,t)\big],\qquad
+\hat c_{r,t} = \min_{v \in \text{fleet}_r,\ \text{feasible}(v,t)} C^{\mathrm{sa}}_{v,t}.
+\end{align*}
+An unknown distance or any error counts as feasible, so a rival we cannot rule out counts as competition.
+$\mathcal{K}_t = \{r : \kappa_{r,t} = 1\}$ is the set of \emph{capable} rivals. Our own cost estimate is
+$c_t = \min_{v \in \text{our fleet},\ \text{feasible}(v,t)} C^{\mathrm{sa}}_{v,t}$.
+
+% =====================================================================
+\section{The beliefs we keep about each rival}\label{sec:beliefs}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Belief} & \textbf{Stored as} & \textbf{Prior} & \textbf{Read as}\\
+\midrule
+Reserve agent & state $\in\{\text{unknown},\text{present},\text{absent}\}$ & unknown & --\\
+Archetype $k_r$ & log-scores $s_{r,k}$, $k \in \{0.8, 1.0, 1.4\}$ & $\ln\tfrac13$ each & $\pi_{r} = \operatorname{softmax}(s_r)$\\
+Reckless & log-odds $\ell_r$ & $\ln\tfrac{0.2}{0.8}$ & $\rho_r = \sigma(\ell_r)$\\
+Stay-out rate & counts $(a_r, n_r)$ & $(q_0 W, W) = (1.2, 4)$ & $q_r = a_r / n_r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Bid model.} A capable rival that bids, bids its cost times its archetype multiplier, with log-normal noise:
+\[
+B_{r,t} = k\,\hat c_{r,t}\,e^{\sigma Z},\qquad Z \sim \mathcal{N}(0,1),\qquad
+\Prob(B_{r,t} \le p \mid k) = \Phi\!\left(\frac{\ln(p/\hat c_{r,t}) - \ln k}{\sigma}\right).
+\]
+The archetypes are Aggressive ($k=0.8$), Rational ($k=1.0$) and Conservative ($k=1.4$).
+
+% =====================================================================
+\section{Valuing each trade}\label{sec:value}
+
+Run only while the reserve is not proved absent, within 5\,s. For trade $t$ with our cost $c_t$:
+
+\paragraph{Stray bids.} Rivals we think cannot carry $t$ may still bid if reckless. The chance that none of them does:
+\[
+p^{0}_t = \prod_{r \notin \mathcal{K}_t} \Big(1 - \big[\rho_r\,p^{\mathrm{bid}}_{\mathrm{reck}} + (1-\rho_r)\,p^{\mathrm{bid}}_{\mathrm{norm}}\big]\Big),
+\qquad p^{\mathrm{bid}}_{\mathrm{reck}} = 0.3,\ p^{\mathrm{bid}}_{\mathrm{norm}} = 0.02.
+\]
+
+\paragraph{What we are estimating.} Let $L_t = \min_{r \in \mathcal{K}_t \text{ that bid}} B_{r,t}$ ($\infty$ if none bids). Our revenue
+when bidding $c_t$ is
+\[
+\mathrm{Rev}_t =
+\begin{cases}
+\min(L_t, R)\,\ind[L_t > c_t] & L_t < \infty,\\
+R & L_t = \infty \text{ and no stray bid},\\
+c_t + M & L_t = \infty \text{ and a stray bid},
+\end{cases}
+\]
+with $M = 500$ a heuristic margin. We estimate $\Rres_t = \Ex[\mathrm{Rev}_t]$ and the win chance $w_t = \Prob(\text{win})$ by Monte Carlo.
+If $c_t \ge R$ the trade is worth $(0,0)$: the reserve undercuts us.
+
+\begin{algo}{\code{\_trade\_value}$(t, c_t)$, $N = 100$ samples}\label{alg:value}
+  \item $\text{rev} \gets 0$, $\text{wins} \gets 0$
+  \item \KW{repeat} $N$ times
+  \item \I $L \gets \infty$
+  \item \I \KW{for} each $r \in \mathcal{K}_t$ \CM{unknown $\hat c_{r,t}$: use $c_t$}
+  \item \I\I \KW{with probability} $q_r$: \KW{continue} \CM{stays out}
+  \item \I\I draw $k \sim \pi_r$, $Z \sim \mathcal N(0,1)$;\quad $L \gets \min\!\big(L,\ k\,\hat c_{r,t}\,e^{\sigma Z}\big)$
+  \item \I \KW{if} $L < \infty$ \KW{and} $L > c_t$: \ wins $\mathrel{+}=1$, rev $\mathrel{+}= \min(L, R)$ \CM{paid their bid}
+  \item \I \KW{else if} $L = \infty$: \ wins $\mathrel{+}=1$; rev $\mathrel{+}= R$ with probability $p^0_t$, else $c_t + M$
+  \item \KW{return} $\Rres_t = \text{rev}/N$, \ $w_t = \text{wins}/N$
+\end{algo}
+
+\paragraph{Expected profit.} Losses count as $0$ revenue in $\Rres_t$ and we only pay a cost when we win, so for a cost $\mathrm{MC}$
+\[
+\boxed{\ \mathrm{EP}_t(\mathrm{MC}) = \Ex\big[(\mathrm{Rev}_t - \mathrm{MC})\,\ind[\text{win}]\big] = \Rres_t - w_t\,\mathrm{MC}\ }
+\]
+A trade with little competition has a high $\Rres_t$, because we are often the only bidder and are paid $R$.
+
+\paragraph{Example.} No capable rival and $p^0_t = 1$: $\Rres_t = 10{,}000$, $w_t = 1$, so $\mathrm{EP}_t = 10{,}000 - \mathrm{MC}$.
+
+% =====================================================================
+\section{Choosing which trades to bid on}\label{sec:plan}
+
+A plan $P$ assigns some trades to vessels, with each trade's marginal cost $\mathrm{MC}_P(t)$ from greedy insertion. Its value
+and ranking are
+\[
+V(P) = \sum_{t \in P} \big(\Rres_t - w_t\,\mathrm{MC}_P(t)\big),\qquad
+\operatorname{rank}(P) = \big(V(P),\ |P|,\ -\textstyle\sum_{t\in P}\Delta_t\big),
+\]
+compared lexicographically: most expected profit, then most trades, then lowest total cost. Trades left without a value
+(out of time) add $0$. If no values exist (reserve proved absent, or an error), the rank falls back to
+$(|P|, -\text{total cost})$.
+
+\begin{algo}{\code{construct}$(\text{ordering})$: greedy minimum-marginal-cost insertion}\label{alg:construct}
+  \item start from every vessel's current route; protect any operation already under way
+  \item \KW{for} each trade $t$ in the ordering \CM{stop if out of budget}
+  \item \I \KW{for} each vessel $v$ that can carry $t$, each pickup position $i$, each drop-off position $j \ge i$
+  \item \I\I $\rho' \gets$ route of $v$ with $t$ picked up at $i$ and dropped at $j$
+  \item \I\I \KW{if} \code{simulate\_route}$(\rho')$ is feasible: candidate cost $\Delta(\rho_v \to \rho')$
+  \item \I \KW{if} some candidate exists: apply the cheapest; $\mathrm{MC}_P(t) \gets \max(0, \Delta)$
+  \item \KW{return} plan $P$
+\end{algo}
+
+\begin{algo}{\code{propose\_schedules}: multi-start plus simulated annealing (budget 6\,s or 15{,}000 route evaluations)}\label{alg:plan}
+  \item orderings: \emph{value first} (by $\mathrm{EP}_t(c_t)$, descending), input order, pickup deadline, earliest pickup,
+        largest cargo, then shuffles, 6 in total
+  \item plans $\gets$ [\code{construct}(o) for each ordering $o$] \CM{value first goes first: it decides if the budget runs out}
+  \item $P \gets \arg\max \operatorname{rank}$;\quad temperature $\theta \gets \max(1,\ 0.1\,|V(P)|)$
+  \item \KW{repeat} 16 times \CM{stop if out of budget}
+  \item \I $o' \gets$ swap two trades, or move one trade, in $P$'s ordering (probability $\tfrac12$ each)
+  \item \I $P' \gets$ \code{construct}$(o')$;\quad $\Delta E \gets V(P) - V(P')$ \CM{energy $E = -V$}
+  \item \I accept $P \gets P'$ if $\Delta E \le 0$, else with probability $e^{-\Delta E/\theta}$;\quad $\theta \gets \max(0.01,\ 0.85\,\theta)$
+  \item \KW{return} the highest-ranked plan that MABLE verifies (fallback: MABLE's own append)
+\end{algo}
+
+% =====================================================================
+\section{Bidding}\label{sec:bid}
+
+For each trade $t$ in the chosen plan, placed on vessel $v$, the bid is the largest of three cost views:
+\[
+b_t = \max\Big(\ C^{\mathrm{sa}}_{v,t},\ \ \Delta^{\mathrm{single}}_{v,t},\ \ \mathrm{MC}_P(t)\ \Big).
+\]
+$\Delta^{\mathrm{single}}_{v,t}$ is the incremental cost of adding $t$ \emph{alone} to $v$'s existing commitments (same task order,
+every other new trade removed, checked by MABLE's \code{verify\_schedule}). The plan's $\mathrm{MC}_P(t)$ may rely on another new trade
+we might not win; the standalone and single-trade views stop us under-quoting because of that. Invalid quotes, trades already
+in our schedule and trades reached after 45\,s get no bid. Every bid is recorded for the learning step.
+
+% =====================================================================
+\section{After the auction: scheduling the trades we won}\label{sec:post}
+
+(Post-auction planner.) Trades won are inserted around existing commitments, which are never moved. Stage A inserts in
+receipt order; Stage B tries up to 8 orderings (fewest options first, tightest pickup deadline, earliest pickup, highest payment,
+largest cargo, shuffles). Each candidate plan is scored by its incremental cost (with re-issue surcharges), the estimated
+default fuel of any trade left unscheduled, and a positioning score for next month's announced trades
+(reachable trades, minus access cost). Selection: a complete plan beats any partial plan; complete plans by lowest cost, partial
+plans by highest income; within a near-tie window of $\max(0.005\,|\text{best}|, 1)$ the better-positioned plan wins. Only
+MABLE-verified schedules are published. Search stops at $0.45$ and publishing at $0.6$ of the 60\,s timeout.
+
+% =====================================================================
+\section{Learning from the auction results}\label{sec:learn}
+
+The ledger gives, for every trade sold, the winner $w_t$ and payment $p_t$. Order: reserve, forgetting, archetypes and reckless,
+then stay-out rates.
+
+\subsection{Reserve detection}
+\begin{itemize}[nosep]
+  \item a trade nobody won $\Rightarrow$ \textbf{absent} (the reserve would have won it);
+  \item we won with $p_t = b_t < R$ and $\mathcal K_t = \emptyset$ $\Rightarrow$ \textbf{absent} (nobody bid against us, not even a reserve);
+  \item otherwise, any $p_t = R$ $\Rightarrow$ \textbf{present}. Proof of absence always wins and is permanent.
+\end{itemize}
+
+\subsection{Forgetting}
+Before each update every belief moves back towards its prior by $\lambda = 0.9$:
+\[
+s_{r,k} \gets s_0 + \lambda(s_{r,k} - s_0),\qquad
+\ell_r \gets \ell_0 + \lambda(\ell_r - \ell_0),\qquad
+(a_r, n_r) \gets (1.2, 4) + \lambda\big((a_r, n_r) - (1.2, 4)\big).
+\]
+Since softmax ignores a common shift, this equals weighting the evidence from $j$ months ago by $\lambda^{j}$.
+
+\subsection{Archetype update (tempered Bayes)}
+For every trade with $0 < p_t < R$, and every capable rival $r \in \mathcal K_t$ with known $\hat c_{r,t}$, let
+$z_k = \big(\ln(p_t/\hat c_{r,t}) - \ln k\big)/\sigma$. The second-price rule gives:
+\[
+\mathcal L_r(k) =
+\begin{cases}
+\Phi(z_k) & r = w_t \quad\text{(the winner bid at most } p_t)\\[2pt]
+q_0 + (1 - q_0)\,\big(1 - \Phi(z_k)\big) & r \neq w_t \quad\text{(stayed out, or bid at least } p_t)
+\end{cases}
+\]
+\[
+\tilde{\mathcal L}_r(k) = (1-\varepsilon)\,\mathcal L_r(k) + \varepsilon,\qquad
+s_{r,k} \gets s_{r,k} + \tau\,\ln \tilde{\mathcal L}_r(k),\qquad
+\pi_r = \operatorname{softmax}(s_r).
+\]
+Here $\varepsilon = 0.01$ bounds the damage of one odd observation, $\tau = 0.5$ tempers overconfidence from correlated evidence, and
+$q_0 = 0.3$ is the fixed stay-out chance used inside this likelihood. Trades paid $R$ say nothing about $k$ and are skipped.
+
+\paragraph{Example.} A rival with $\hat c = 1{,}500$ wins a trade paid $1{,}200$. Then $z = (0, -0.89, -2.24)$,
+$\Phi(z) = (0.50, 0.19, 0.013)$, and from the uniform prior $\pi = (0.55, 0.34, 0.12)$: it is now most likely Aggressive.
+Had it \emph{lost} at that payment, $\pi = (0.30, 0.34, 0.36)$: a slight shift towards Conservative.
+
+\subsection{Reckless update}
+For every rival $r \notin \mathcal K_t$ (we think it cannot carry $t$), with $\tau = 0.5$:
+\[
+\ell_r \mathrel{+}=
+\begin{cases}
+\tau \ln\frac{0.15}{0.02} = +1.01 & r = w_t \quad\text{(won a trade it cannot carry)}\\[2pt]
+\tau \ln\frac{1-0.3}{1-0.02} = -0.17 & \text{nobody won } t\\[2pt]
+\tau \ln\frac{1-0.15}{1-0.02} = -0.07 & \text{someone else won } t
+\end{cases}
+\]
+
+\subsection{Stay-out rate (maximum likelihood with an EM step)}
+Run only while the reserve is not proved absent. For every sold trade, let $O_t = \mathcal K_t \setminus \{w_t\}$ be the other capable
+rivals, and use this month's rates $q_r$ (before updating).
+
+\begin{algo}{\code{\_learn\_stay\_out}}\label{alg:stay}
+  \item \KW{for} each sold trade $t$ with $O_t \neq \emptyset$
+  \item \I \KW{if} $p_t \ge R$: \KW{for} $r \in O_t$: $a_r \mathrel{+}= 1$, $n_r \mathrel{+}= 1$ \CM{nobody bid below the reserve}
+  \item \I \KW{else if} $w_t \neq$ us \KW{and} $p_t = b_t$: skip \CM{we set the price}
+  \item \I \KW{else} \CM{someone in $O_t$ bid; we cannot see who}
+  \item \I\I $P_{\mathrm{out}} \gets \prod_{r \in O_t} q_r$
+  \item \I\I \KW{for} $r \in O_t$: $\ \hat y_r \gets 1 - \dfrac{1-q_r}{1-P_{\mathrm{out}}}$;\quad $a_r \mathrel{+}= \hat y_r$, $n_r \mathrel{+}= 1$
+  \item $q_r \gets a_r / n_r$ for every rival
+\end{algo}
+
+\paragraph{Why this is MLE.} With fully observed stay-out indicators $y_r \in\{0,1\}$, the maximum-likelihood rate of a Bernoulli
+is $\sum y_r / n_r$. When the payment is below $R$ the indicators are hidden, but we know at least one rival in $O_t$ bid, so
+\[
+\hat y_r = \Ex[y_r \mid \text{at least one bid}] = 1 - \frac{\Prob(r \text{ bid})}{\Prob(\text{at least one bid})} = 1 - \frac{1-q_r}{1 - \prod_{j\in O_t} q_j}.
+\]
+That is the E-step of EM; $q_r = a_r/n_r$ is the M-step, done once per month. The prior counts $(1.2, 4)$ make $q_r$ the posterior mean
+under a $\mathrm{Beta}(1.2, 2.8)$ prior, so one month cannot push it to 0 or 1.
+
+\paragraph{Example.} Two capable rivals with $q = 0.3$, paid $6{,}000$: $P_{\mathrm{out}} = 0.09$, $\Prob(\text{A bid} \mid \text{someone bid}) = 0.7/0.91 = 0.77$, so A gets $\hat y = 0.23$.
+
+% =====================================================================
+\section{Constants and time budgets}\label{sec:constants}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Symbol (code)} & \textbf{Value} & \textbf{Meaning}\\
+\midrule
+$R$ (\code{RESERVE\_PRICE}) & 10{,}000 & reserve agent's bid\\
+$k$ (\code{K\_VALUES}) & 0.8, 1.0, 1.4 & Aggressive, Rational, Conservative\\
+$\sigma$ (\code{SIGMA}) & 0.25 & log-normal bid noise\\
+$\varepsilon$ (\code{EPS}) & 0.01 & robustness mix in the likelihood\\
+$\tau$ (\code{TEMPER}) & 0.5 & tempering of every log-likelihood\\
+$\lambda$ (\code{LAMBDA}) & 0.9 & forgetting factor per month\\
+$q_0$ (\code{Q\_PRIOR}) & 0.3 & prior stay-out rate; fixed inside the archetype likelihood\\
+$W$ (\code{STAY\_PRIOR\_WEIGHT}) & 4 & prior weight of $q_0$, in imaginary trades\\
+$\rho_0$ (\code{PRIOR\_RECKLESS}) & 0.2 & prior probability of being reckless\\
+$p^{\mathrm{bid}}_{\mathrm{reck}}, p^{\mathrm{win}}_{\mathrm{reck}}$ & 0.3, 0.15 & reckless rival bids on / wins a trade it cannot carry\\
+$p^{\mathrm{bid}}_{\mathrm{norm}}, p^{\mathrm{win}}_{\mathrm{norm}}$ & 0.02, 0.02 & the same for a normal rival\\
+$M$ (\code{M\_UNKNOWN}) & 500 & revenue margin when only stray bidders bid\\
+$N$ (\code{VALUE\_SAMPLES}) & 100 & Monte Carlo samples per trade\\
+\midrule
+\code{VALUE\_SECONDS} & 5\,s & budget for valuing a month's trades\\
+\code{max\_seconds}, \code{max\_evaluations} & 6\,s, 15{,}000 & pre-auction planner budget\\
+\code{bidding\_soft\_seconds} & 45\,s & no new rival scan or quote after this\\
+post-auction search / publish & 0.45, 0.6 & fractions of the 60\,s callback timeout\\
+\bottomrule
+\end{tabular}
+\caption{All constants of the opponent model and the time guards.}
+\label{tab:constants}
+\end{table}
+
+\paragraph{Cost per month.} Rival scan: $O(|\T|\cdot\sum_r |\text{fleet}_r|)$ standalone costs (distances cached).
+Valuation: $O(|\T|\cdot N\cdot|\mathcal K_t|)$ random draws. Measured worst \code{inform} call: 3.3\,s.
+
+% =====================================================================
+\section{Known limitations}\label{sec:limits}
+\begin{itemize}[nosep]
+  \item The reserve agent is treated as a rival. It wins trades it cannot carry, so it is learned as reckless, which lowers $p^0_t$:
+        the value of trades where we are the only bidder comes out about 30\% low. Such trades still rank above contested ones.
+  \item $k$ is restricted to three values. A rival with a $k$ outside the grid is matched to the nearest archetype.
+  \item Rival costs use our cost model and each rival's vessel positions, not its existing schedule.
+  \item Rivals are assumed to bid independently; the archetype likelihood uses the fixed $q_0$, not the learned $q_r$.
+\end{itemize}
+
+\end{document}

@@ -49,7 +49,7 @@ class Company1(TradingCompany):
         planner_defaults = PostAuctionSettings()
         self._post_auction = PostAuctionPlanner(PostAuctionSettings(
             search_fraction=0.75 * planner_defaults.search_fraction,
-            finalise_fraction=0.75 * planner_defaults.finalise_fraction))
+            finalise_fraction=0.75 * planner_defaults.finalise_fraction,  timeout_seconds = 60))
         # PRE-AUCTION: independent search state; does not change live vessel schedules.
         self._pre_auction = PreAuctionPlanner()
         self.model = OpponentModel(self, learning=self.opponent_learning)
@@ -184,8 +184,8 @@ class Company1(TradingCompany):
         """Before planning: the model's pre-auction step (sees every offered trade, for learning).
 
         With rank_by_value, also hand the planner each trade's expected revenue and win chance,
-        so it prefers plans with more expected profit. Values assume the reserve agent bids 10,000,
-        so they are off once it is proved absent. Any error: the planner ranks by trade count as
+        so it prefers plans with more expected profit. Values assume the reserve agent bids 10,000
+        (confirmed present in the final tournament). Any error: the planner ranks by trade count as
         before. Bids are our cost either way.
         """
         self._pre_auction.trade_values = None
@@ -194,7 +194,7 @@ class Company1(TradingCompany):
         except Exception:
             self.diagnostics['opponent_model_errors'] += 1
             return
-        if self.rank_by_value and self.model.reserve != 'absent':
+        if self.rank_by_value:
             try:
                 budget = min(deadline, time.monotonic() + VALUE_SECONDS)
                 self._pre_auction.trade_values = self.model.trade_values(available, budget)
@@ -1111,8 +1111,6 @@ class PostAuctionPlanner:
 
     def _receive(self, company, contracts, started):
         timeout = self.settings.timeout_seconds
-        if timeout is None:
-            timeout = company._engine.global_agent_timeout
         headquarters = company.headquarters
         now = headquarters.current_time
         self.awards.record(contracts)
@@ -1768,8 +1766,7 @@ class OpponentModel:
         if self.learning:
             self._forget()
             self._learn(outcome)
-            if self.reserve != 'absent':
-                self._learn_stay_out(outcome)
+            self._learn_stay_out(outcome)
         self._record(outcome)
         self.offered = []                                       # never reuse a month's trades
 

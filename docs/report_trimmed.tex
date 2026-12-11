@@ -1,0 +1,433 @@
+% ============================================================
+% COMP6203 Intelligent Agents -- Group coursework report
+% MABLE shipping company agent.
+% Layout follows the ECS lab-handout style (same as the GDP review).
+%
+% Compile with pdflatex (twice). No extra files needed.
+% Purple [bracketed] text is a placeholder: replace it.
+% Paragraphs starting "What goes here." are guidance: delete them.
+% The right-aligned [tags] show which part of the marking scheme
+% each section answers: delete them before submission if you prefer.
+% ============================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[top=2.2cm,bottom=2.2cm,left=1.8cm,right=1.8cm,columnsep=0.7cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{adjustbox}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+% ---------- document details: edit these ----------
+\newcommand{\modulename}{COMP6203 (2026/27): Intelligent Agents}
+\newcommand{\shortlabel}{Group \textcolor{marker}{1}}
+\newcommand{\doctitle}{Group Report: MABLE Shipping Agent}
+\newcommand{\wordcount}{1881}
+% ---------- running header ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\modulename}
+\rhead{\shortlabel}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+% ---------- placeholders and markers ----------
+\definecolor{marker}{RGB}{128,0,160}
+\newcommand{\todo}[1]{\textcolor{marker}{[#1]}}
+\newcommand{\guide}{\textcolor{marker}{\textbf{What goes here.}}\ }
+\newcommand{\runin}[1]{\medskip
+\noindent\textbf{#1}\quad}
+\newcommand{\mable}{\texttt{MABLE}}
+% ---------- "Item x.y: title [tag]" headings ----------
+\newcounter{item}[section]
+\renewcommand{\theitem}{\thesection.\arabic{item}}
+\makeatletter
+\newcommand{\itemhead}[2]{%
+\refstepcounter{item}%
+\par\bigskip
+\indent
+{\large\bfseries Item \theitem: #1}\hfill{\small\bfseries [#2]}\par
+\nobreak\smallskip
+\@afterindentfalse\@afterheading}
+\makeatother
+\newcommand{\owner}{\textcolor{marker}{owner: name}}
+% right-aligned tag under a section title
+\newcommand{\sectiontag}[1]{\vspace{-0.6\baselineskip}
+\noindent\hfill{\small\bfseries [#1]}\par}
+% ---------- lists and tables ----------
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=2.2em}
+\setlist[itemize]{leftmargin=2.2em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% ---------- code listings ----------
+\definecolor{codebg}{RGB}{245,245,240}
+\lstset{
+language=Python,
+basicstyle=\ttfamily\footnotesize,
+keywordstyle=\color{blue},
+commentstyle=\color{green!45!black},
+stringstyle=\color{red!60!black},
+backgroundcolor=\color{codebg},
+numbers=left,
+numberstyle=\tiny\color{black!55},
+numbersep=6pt,
+breaklines=true,
+columns=fullflexible,
+showstringspaces=false,
+xleftmargin=1.2em
+}
+\begin{document}
+% ---------- title block ----------
+\twocolumn[{%
+\begin{center}
+{\large\bfseries School of Electronics and Computer Science, University of Southampton}\\[0.6\baselineskip]
+{\Large\bfseries \modulename}\\[4pt]
+{\LARGE\bfseries \doctitle}\\[0.8\baselineskip]
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Group number:} & \multicolumn{2}{l}{1 \hfill \textbf{Agent name:} Company1} \\
+\textbf{Word count:} & \multicolumn{2}{l}{\todo{Fill in final word count}} \\
+\midrule
+\textbf{Authors} & \textbf{Student number} & \\
+Emaan Baluj & 35198834 & \\
+David Ochulor & 34636269 & \\
+Anis Shanthakumar & \todo{student number} & \\
+Aarfa Ahmad & \todo{student number} & \\
+Aaryan Patel & \todo{student number} & \\
+\midrule
+\textbf{Submitted:} & \multicolumn{2}{l}{Fri 11th December 2026} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{1.2\baselineskip}
+}]
+% ============================================================
+\section{What This Report Covers}
+We built a shipping company agent for the Maritime Agent-Based Logistics
+Emulator (\mable). It bids for cargo contracts in auctions, then schedules
+its fleet to deliver every contract it wins. This report describes
+\textbf{our strategy, why we chose it, and how well it performs}. The three
+numbered parts follow the report marking scheme.
+\subsection{Headline design}
+\begin{enumerate}
+\item \textbf{Scheduling:} \todo{one sentence, e.g.\ cheapest insertion
+with a re-optimisation pass}
+\item \textbf{Bidding:} \todo{one sentence, e.g.\ marginal cost adjusted
+for expected future positioning value}
+\item \textbf{Opponent model:} A Bayesian model gives each rival a
+probability over three bidding archetypes (Aggressive, Rational,
+Conservative) and a probability of being reckless. Beliefs are updated
+every month from auction results and used to estimate our expected profit
+from bidding high versus bidding at cost.
+
+\end{enumerate}
+\subsection{Headline result}
+\todo{One or two sentences: mean income against the lab baseline agents, in
+how many settings, and the single most important finding from the
+evaluation.}
+\subsection{A convention}
+Money is in \mable's currency units. For one company in one run,
+\[
+\text{income} = \text{revenue} - \text{cost} - \text{penalty},
+\]
+as reported by \texttt{mable overview}. Every result is a mean over
+\todo{$R$} runs, shown next to the same figure for a baseline agent.
+% ============================================================
+\section{The Task}
+\guide A short statement of the problem in our own words, to show we
+understand it. Keep it to about half a page: the marks are in Parts 1 to 3.
+\subsection{Setting}
+\todo{Tramp trade shipping: ports, one homogeneous cargo, fleets with
+different vessel sizes and fuel consumption, cargo opportunities generated
+at random with pick-up and drop-off time windows.}
+\subsection{Auction Mechanism}
+Cargoes are auctioned at regular intervals in \textbf{reverse second-price
+auctions}: the lowest bid wins and is paid the second-lowest bid.
+\todo{State what happens with a single bidder, what the
+agent learns about competitors after each auction, and the penalty for a
+won contract that is not delivered.}
+\subsection{The Four Design Problems}
+\begin{itemize}
+\item \textbf{Routing:} which vessel carries which cargo, in what order.
+\item \textbf{Bidding:} which cargoes to bid for and at what price, given
+existing commitments.
+\item \textbf{Uncertainty:} some future cargoes are announced in advance,
+others are not.
+\item \textbf{Opponent modelling:} using competitors' fleets and past
+auction outcomes.
+\end{itemize}
+% ============================================================
+\section{Related Work}
+\guide What we read and how it shaped the design. Each paragraph should end
+with what we took from the source or why we rejected it. Ideas may be
+reused if referenced; implementations may not.
+\subsection{Auction Theory}
+\todo{Second-price auctions and truthful bidding~[1, 2]; why truthfulness
+breaks down with sequential auctions and cost synergies between cargoes.}
+\subsection{Maritime Routing and Scheduling}
+\todo{Tramp ship routing and scheduling~[3]; pick-up and delivery with time
+windows; insertion heuristics~[4].}
+\subsection{Sequential Bidding and Opponent Modelling}
+\todo{Bidding in sequential and transport procurement auctions; learning
+competitors' bid distributions.}
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{P{1.8cm} P{1.6cm} L P{1.5cm}}
+\toprule
+\textbf{Source} & \textbf{Topic} & \textbf{Key idea} & \textbf{Used in our agent?} \\
+\midrule
+\todo{author, year~[n]} & \todo{topic} & \todo{idea} & \todo{yes: Item x.y / no: why} \\
+\todo{author, year~[n]} & \todo{topic} & \todo{idea} & \todo{yes / no} \\
+\todo{author, year~[n]} & \todo{topic} & \todo{idea} & \todo{yes / no} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+% ============================================================
+\section{Agent Strategy}
+\guide What the agent does and \emph{why}. A reader should be able to
+re-implement the strategy from this part alone. Justify each choice against
+at least one alternative.
+\subsection{Architecture}
+\todo{One paragraph and one figure: how the cost model, scheduler, bidder
+and opponent model fit together, and which \mable\ callback drives each.}
+\begin{lstlisting}
+Skeleton only: replace with the real structure of the agent.
+Check method names and signatures against the MABLE API.
+from mable.cargo_bidding import TradingCompany
+class MyCompany(TradingCompany):
+def pre_inform(self, trades, time):
+... # trades announced for a future auction
+def inform(self, trades, args, kwargs):
+... # return one bid per trade we want
+def receive(self, contracts, *args, **kwargs):
+... # schedule won contracts; update the opponent model
+def propose_schedules(self, trades):
+... # schedules, scheduled trades and their costs
+\end{lstlisting}
+\subsection{Cost model}
+Let $S$ be the set of trades the company is committed to and $C(S)$ the
+cost of the cheapest schedule we can find that delivers all of them. The
+\textbf{marginal cost} of an extra trade $t$ is
+\[
+MC(t \mid S) = C(S \cup \{t\}) - C(S).
+\]
+\todo{State what $C$ includes: laden and ballast fuel, loading and unloading,
+idling, and how time windows are enforced.}
+\subsection{Scheduling}
+\subsubsection{Pre-Auction}
+\begin{enumerate}
+\item \textbf{Method:} \todo{e.g.\ cheapest insertion of pick-up and
+drop-off over all vessels and positions}
+\item \textbf{Improvement step:} \todo{e.g.\ local search, re-optimisation
+after each auction}
+\item \textbf{Complexity:} \todo{cost per auction in terms of trades,
+vessels and schedule length; measured run time}
+\item \textbf{Alternative considered:} \todo{what and why rejected}
+\end{enumerate}
+
+\subsubsection{Post-Auction}
+After each auction, \texttt{receive} reports the contracts we won. We rarely win every trade we bid for, so the pre-auction schedule cannot be reused: the post-auction planner schedules the awards from scratch around the vessels' existing commitments. Its goals, in order: (1) schedule every award, (2) add the least operating cost, (3) leave the fleet well placed for the next auction, and (4) apply only schedules \mable\ has verified.
+
+\runin{Award book}
+Every won contract is recorded until delivered. In each \texttt{receive}, the outstanding awards are the recorded contracts that are neither delivered nor in a vessel's schedule. An award that could not be placed is retried at the next auction, and dropped (and reported) only once its drop-off window has closed.
+
+\runin{Method: cheapest insertion around fixed commitments}
+We snapshot each vessel's schedule, cargo hold, capacities and status, then insert awards one at a time. For each award we try every vessel that can carry its cargo and every pick-up and drop-off position $(p, d)$ with $p \le d$ (pick-up before drop-off). Existing tasks are never moved or reordered, and nothing is inserted before the first task of a non-empty schedule. The award goes to the feasible $(v, p, d)$ with the lowest incremental cost, in the style of Solomon's insertion heuristics \cite{solomon1987vrptw}.
+
+\runin{Improvement step: bounded multi-start}
+Insertion order changes the result, so the planner builds several plans and keeps the best: the multi-start idea of \cite{mai2025fast}, implemented ourselves and used only after the auction. \begin{itemize} \item \textbf{Stage A} builds a plan in arrival order and applies it immediately, so a verified plan is in place within milliseconds. \item \textbf{Stage B} tries up to seven more orderings: \emph{fewest feasible options first} (chosen afresh after each insertion), tightest pick-up deadline, earliest pick-up, highest payment, largest cargo, then seeded random shuffles. Each plan that beats the current one is verified and applied in its place; \mable\ keeps only the last schedules applied in a round, so the best verified plan is always installed.
+\end{itemize}
+Plans are compared in three steps. (1) A plan that schedules every award beats any plan that leaves one out. (2) Complete plans are ranked by total extra cost $\sum_v \Delta_v$; incomplete plans by estimated income: payments minus extra cost minus the estimated penalty of each unscheduled award. The penalty estimate follows the playground source: the largest oil vessel sails empty to the origin, loads twice and carries the cargo to the destination. (3) Plans within $\max(0.5\%, 1)$ of the best cost (or income) are near-ties, broken by \emph{positioning}: using the trades announced in \texttt{pre\_inform}, prefer the plan that leaves more of them reachable before their latest pick-up, then the lower cost of sailing empty to them. Announced trades are never scheduled and never outweigh a real cost difference.
+
+\runin{Alternatives considered}
+(i) \emph{Re-ordering existing commitments} (relocation or local search) could lower cost, but we only insert around them, so a new award never puts a scheduled delivery at risk; the leg in progress cannot change at all. We did not measure the saving; it is future work. (ii) A \emph{larger first version} (16 modules) matched the final planner's benchmark totals and was replaced by the simpler, easier-to-test one. (iii) \emph{Simulated annealing} after the auction was not used: in the playground, vessels are almost always empty when an auction ends, so one auction's awards leave little improvement that multi-start does not already find.
+
+\subsection{Bidding}
+In a single second-price auction, bidding the true marginal cost is a
+dominant strategy~[1], so our bid for trade $t$ starts from $MC(t \mid S)$:
+\[
+b(t) = MC(t \mid S) - \underbrace{\textcolor{marker}{V_{\text{future}}(t)}}_{\text{positioning value}}
++ \underbrace{\textcolor{marker}{m(t)}}_{\text{margin}}.
+\]
+\todo{Define each adjustment, when it is non-zero, and the reasoning.
+Explain how trades auctioned together are handled, since $MC$ depends on
+which of the others we win.}
+\subsection{Future cargoes and uncertainty}
+\todo{How trades announced in advance are used; how unknown future trades
+are handled (ignored, sampled, estimated from history).}
+
+\subsection{Opponent model}
+For each rival, a Bayesian model keeps a probability distribution over
+three bidding archetypes, each defined by the multiplier $k$ the rival
+applies to its own cost (estimated with our cost model from its vessel
+positions):
+
+\begin{itemize}
+  \item \textbf{Aggressive} ($k = 0.8$): bids below cost;
+  \item \textbf{Rational} ($k = 1.0$): bids at cost;
+  \item \textbf{Conservative} ($k = 1.4$): bids well above cost.
+\end{itemize}
+
+\guide One small numerical example carried through the whole pipeline: a
+fleet of one or two vessels, two or three trades, the schedule chosen, the
+marginal costs, the bids and the resulting payment.
+\begin{center}
+\small
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Trade} & \textbf{$MC$} & \textbf{Adjustment} & \textbf{Bid} & \textbf{Outcome (payment)} \\
+\midrule
+\todo{A $\to$ B} & \todo{cost} & \todo{adj.} & \todo{bid} & \todo{won / lost} \\
+\todo{B $\to$ C} & \todo{cost} & \todo{adj.} & \todo{bid} & \todo{won / lost} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+% ============================================================
+\section{Challenge, Sophistication and Originality}
+\guide What goes beyond the guided labs. Be specific: name the lab strategy
+and say exactly what ours does differently.
+
+\subsection{Beyond the lab agents}
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{P{1.9cm} L L}
+\toprule
+\textbf{Component} & \textbf{Lab approach} & \textbf{Our approach} \\
+\midrule
+Scheduling & First fit: each won trade, in arrival order, is appended to the first vessel whose schedule passes \texttt{verify\_schedule()} & Cheapest insertion at any pick-up/drop-off position around existing commitments, scored by incremental cost \\
+\midrule
+Bidding & \todo{lab method} & \todo{ours} \\
+\midrule
+Uncertainty & \todo{lab method} & \todo{ours} \\
+\midrule
+Opponent model & \todo{lab method} & \todo{ours} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Original contributions}
+\begin{enumerate}
+\item \todo{Idea that is our own, and the problem it solves}
+\item \todo{Idea adapted from the literature, and what we changed}
+\end{enumerate}
+
+\subsection{Difficulties and how we resolved them}
+\todo{Technical problems that shaped the design: run-time limits,
+infeasible schedules, unstable opponent estimates.}
+
+
+
+% ============================================================
+\section{Evaluation and Analysis}
+\guide The largest part of the mark. Every claim made in Parts 1 and 2
+should be tested here. Explain \emph{why} each result came out as it did,
+not only what the numbers are.
+\subsection{Experimental setup}
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{@{}lL@{}}
+\toprule
+\textbf{\mable\ version} & \todo{version} \\
+\textbf{Settings} & \todo{trades per auction, number of auctions, fleets used} \\
+\textbf{Opponents} & \todo{lab agents, earlier versions of our agent, other groups} \\
+\textbf{Runs per setting} & \todo{$R$, with random seeds} \\
+\textbf{Metrics} & \todo{income, revenue, cost, penalty, contracts won, fleet utilisation} \\
+\textbf{Hardware} & \todo{machine; run time per simulation} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Overall performance}
+With $R$ runs, sample mean income $\bar{x}$ and sample standard deviation
+$s$, an approximate 95\% confidence interval for the mean is
+\[
+\bar{x} \pm t_{0.975,\,R-1}\frac{s}{\sqrt{R}}.
+\]
+\textbf{If two agents' intervals overlap, say so} rather than ranking them.
+\begin{center}
+\small
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Agent} & \textbf{Income} & \textbf{95\% CI} & \textbf{Revenue} & \textbf{Cost} & \textbf{Contracts won} \\
+\midrule
+\todo{Our agent} & \todo{mean} & \todo{lo, hi} & \todo{mean} & \todo{mean} & \todo{mean} \\
+\todo{Lab baseline 1} & \todo{mean} & \todo{lo, hi} & \todo{mean} & \todo{mean} & \todo{mean} \\
+\todo{Lab baseline 2} & \todo{mean} & \todo{lo, hi} & \todo{mean} & \todo{mean} & \todo{mean} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\subsection{Ablation study}
+\guide Switch off one component at a time and measure the change in income.
+This shows which parts of the design earn their place.
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{L c c P{2.4cm}}
+\toprule
+\textbf{Variant} & \textbf{Income} & \textbf{Change vs full} & \textbf{Interpretation} \\
+\midrule
+Full agent & \todo{mean} & -- & -- \\
+No re-optimisation & \todo{mean} & \todo{$\Delta$} & \todo{why} \\
+No future positioning value & \todo{mean} & \todo{$\Delta$} & \todo{why} \\
+No opponent model & \todo{mean} & \todo{$\Delta$} & \todo{why} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Sensitivity to the setting}
+\todo{How performance changes with fleet size and type, number of
+competitors and trade volume. One figure per factor.}
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][4cm][c]{0.6\linewidth}{\centering\todo{figure: income
+against the factor varied, with error bars}}}
+\caption{\todo{Caption stating the setting, the number of runs and what
+the error bars show.}}
+\label{fig:sensitivity}
+\end{figure}
+\subsection{Failure analysis}
+\guide Where the agent loses money or loses to a simpler agent, and the
+cause. A diagnosed failure is worth more than an unexplained success.
+\begin{enumerate}
+\item \todo{Failure case, evidence from the metrics file, cause}
+\item \todo{Failure case, evidence, cause}
+\end{enumerate}
+\subsection{Limitations}
+\todo{What the evaluation does not show: opponents we could not test
+against, settings not covered, assumptions that may not hold in the class
+tournament.}
+% ============================================================
+\section{Conclusions and Future Work}
+\todo{Three or four sentences: what worked, what did not, and what we would
+change with more time.}
+% ============================================================
+\section{Individual Contributions}
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{P{2.4cm} L c}
+\toprule
+\textbf{Member} & \textbf{Contribution} & \textbf{Share} \\
+\midrule
+Emaan Baluj & \todo{code and report sections} & 25\% \\
+David Ochulor & Post-Auction Scheduling & 25\% \\
+Anis Shanthakumar & \todo{code and report sections} & 25\% \\
+Aarfa Ahmad & \todo{code and report sections} & 25\% \\
+Aaryan Patel & \todo{code and report sections} & 25\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\runin{To reproduce the results.}
+Repository: \todo{URL}. Environment: \todo{Python and \mable\ versions}.
+Commands for Part 3: \todo{commands}. Random seeds: \todo{seeds}.
+
+\needspace{6\baselineskip}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

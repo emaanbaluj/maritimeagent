@@ -225,16 +225,6 @@ class StayOutTest(unittest.TestCase):
         for name in self.RIVALS:
             self.assertEqual(model.stay[name], prior)
 
-    def test_no_stay_out_learning_without_reserve(self):
-        model = make_model(self.RIVALS)
-        unsold, sold = FakeTrade(), FakeTrade()
-        offer(model, unsold, capable=self.RIVALS, costs=self.COSTS)
-        offer(model, sold, capable=self.RIVALS, costs=self.COSTS)
-        model.post_auction(ledger(('R1', sold, 3000)))    # the unsold trade proves there is no reserve
-        self.assertEqual(model.reserve, 'absent')
-        for name in self.RIVALS:
-            self.assertEqual(model.stay[name], [Q_PRIOR * STAY_PRIOR_WEIGHT, STAY_PRIOR_WEIGHT])
-
     def test_forgetting_returns_beliefs_to_prior(self):
         model = make_model(('R1',))
         model.k_score['R1'] = [5.0, -5.0, 0.0]
